@@ -1,0 +1,281 @@
+[gd_scene format=3 uid="uid://fxn5m22hau52"]
+
+[ext_resource type="Texture2D" uid="uid://cs2illf1qrmbb" path="res://assets/2D Sprites/Player/PlayerSprite.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://b464evn2dh22w" path="res://scripts/Player/state_idle.gd" id="2_g2els"]
+
+[sub_resource type="GDScript" id="GDScript_3vyb7"]
+script/source = "class_name Player extends CharacterBody2D
+
+var cardinal_direction: Vector2 = Vector2.DOWN
+var direction: Vector2 = Vector2.ZERO
+
+@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var state_machine: PlayerStateMachine = $StateMachine
+
+
+func _ready() -> void:
+	state_machine.Initialize(self)
+	
+	pass
+
+
+func _process(delta: float) -> void:
+	direction.x = Input.get_action_strength(\"right\") - Input.get_action_strength(\"left\")
+	direction.y = Input.get_action_strength(\"down\") - Input.get_action_strength(\"up\")
+	
+	pass
+
+func _physics_process(delta: float) -> void:
+	move_and_slide()
+
+
+func SetDirection() -> bool:
+	var new_dir: Vector2 = cardinal_direction
+	
+	if direction == Vector2.ZERO:
+		return false
+	
+	if direction.y == 0:
+		new_dir = Vector2.LEFT if direction.x < 0 else Vector2.RIGHT
+	elif  direction.x == 0:
+		new_dir = Vector2.UP if direction.y < 0 else  Vector2.DOWN
+	
+	if new_dir == cardinal_direction:
+		return false
+	
+	cardinal_direction = new_dir
+	
+	sprite_2d.scale.x = -1 if cardinal_direction == Vector2.LEFT else 1
+	
+	return true
+
+
+func UpdateAnimation(state: String) -> void:
+	animation_player.play(state + \"_\" + AnimDirection())
+	
+	pass
+
+
+func AnimDirection() -> String:
+	if cardinal_direction == Vector2.DOWN:
+		return \"down\"
+	elif cardinal_direction == Vector2.UP:
+		return \"up\"
+	else: 
+		return \"side\"
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_maef2"]
+
+[sub_resource type="Animation" id="Animation_g2els"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_qhqgy"]
+resource_name = "idle_down"
+length = 0.4
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [2, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_dqkch"]
+resource_name = "idle_side"
+length = 0.4
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [14, 15, 16]
+}
+
+[sub_resource type="Animation" id="Animation_qlg0r"]
+resource_name = "idle_up"
+length = 0.4
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [7, 8, 9]
+}
+
+[sub_resource type="Animation" id="Animation_tuyoq"]
+resource_name = "walk_down"
+length = 0.3
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [3, 4, 5, 6]
+}
+
+[sub_resource type="Animation" id="Animation_fjrip"]
+resource_name = "walk_side"
+length = 0.3
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [17, 18, 19, 20]
+}
+
+[sub_resource type="Animation" id="Animation_smehm"]
+resource_name = "walk_up"
+length = 0.3
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [10, 11, 12, 13]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ur7pv"]
+_data = {
+&"RESET": SubResource("Animation_g2els"),
+&"idle_down": SubResource("Animation_qhqgy"),
+&"idle_side": SubResource("Animation_dqkch"),
+&"idle_up": SubResource("Animation_qlg0r"),
+&"walk_down": SubResource("Animation_tuyoq"),
+&"walk_side": SubResource("Animation_fjrip"),
+&"walk_up": SubResource("Animation_smehm")
+}
+
+[sub_resource type="GDScript" id="GDScript_g2els"]
+script/source = "class_name PlayerStateMachine extends Node
+
+var states: Array [State]
+var prev_state:  State
+var current_state: State
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_DISABLED
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	ChangeState(current_state.Process(delta))
+	
+	pass
+
+
+func _physics_process(delta: float) -> void:
+	ChangeState(current_state.Physics(delta))
+	
+	pass
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	ChangeState(current_state.HandleInput(event))
+	
+	pass
+
+
+func Initialize(_player: Player) -> void:
+	states = []
+	
+	for c in get_children():
+		if c is State:
+			states.append(c)
+	
+	if states.size() > 0:
+		states[0].player = _player
+		
+		ChangeState(states[0])
+		
+		process_mode = Node.PROCESS_MODE_INHERIT
+		
+
+
+func ChangeState(new_state: State) -> void:
+	if new_state == null || new_state == current_state:
+		return
+	
+	if current_state:
+		current_state.Exit()
+	
+	prev_state = current_state
+	current_state = new_state
+	
+	current_state.Enter()
+"
+
+[node name="Player" type="CharacterBody2D" unique_id=949907160]
+script = SubResource("GDScript_3vyb7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=913173938]
+shape = SubResource("CircleShape2D_maef2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=666692840]
+position = Vector2(0, -20)
+texture = ExtResource("1_3vyb7")
+hframes = 21
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=546750621]
+libraries/ = SubResource("AnimationLibrary_ur7pv")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1353130013]
+script = SubResource("GDScript_g2els")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1939483004]
+script = ExtResource("2_g2els")
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=1728516884]
