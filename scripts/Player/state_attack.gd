@@ -8,7 +8,7 @@ class_name State_Attack extends State
 @onready var animation_player: AnimationPlayer = $"../../AnimationPlayer"
 @onready var attack_anim: AnimationPlayer = $"../../PlayerSprite/AttackEffectSprite/AnimationPlayer"
 @onready var audio: AudioStreamPlayer2D = $"../../Audio/AudioStreamPlayer2D"
-@onready var hurt_box: HurtBox = $"../../Interactions/HurtBox"
+@onready var hurt_box: HurtBox = %AttackHurtBox
 
 var attacking: bool = false
 
@@ -25,7 +25,7 @@ func Enter() -> void:
 	
 	attacking = true
 	
-	await get_tree().create_timer(0.075).timeout
+	await get_tree().create_timer(0.1).timeout
 	hurt_box.monitoring = true
 	
 	pass
