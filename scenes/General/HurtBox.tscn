@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bsjw5t21ogiaa"]
+
+[ext_resource type="Script" uid="uid://kgs2svr06mql" path="res://scripts/General/hurt_box.gd" id="1_2rdcj"]
+
+[node name="HurtBox" type="Area2D" unique_id=952076526]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_2rdcj")
