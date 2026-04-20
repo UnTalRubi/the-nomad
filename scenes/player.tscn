@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://2kvusckodslg" path="res://scripts/Player/state_walk.gd" id="5_qlg0r"]
 [ext_resource type="Script" uid="uid://cyolwyk37spxk" path="res://scripts/Player/state_attack.gd" id="6_tuyoq"]
 [ext_resource type="AudioStream" uid="uid://cniwcff18awo" path="res://assets/Audio/Player/SwordSwoosh.wav" id="8_smehm"]
+[ext_resource type="Script" uid="uid://6yobk06nb7hf" path="res://scripts/Player/player_interactions.gd" id="10_d2wvv"]
+[ext_resource type="PackedScene" uid="uid://bsjw5t21ogiaa" path="res://scenes/General/HurtBox.tscn" id="10_y4r1p"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_maef2"]
 
@@ -423,6 +425,9 @@ _data = {
 &"walk_up": SubResource("Animation_smehm")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_d2wvv"]
+radius = 20.0
+
 [node name="Player" type="CharacterBody2D" unique_id=949907160]
 collision_mask = 16
 motion_mode = 1
@@ -468,11 +473,22 @@ script = ExtResource("5_qlg0r")
 [node name="Attack" type="Node" parent="StateMachine" unique_id=596882454]
 script = ExtResource("6_tuyoq")
 attack_sound = ExtResource("8_smehm")
-decelerate_speed = 3.0
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1109902664]
 
 [node name="Audio" type="Node2D" parent="." unique_id=1801048093]
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Audio" unique_id=422845188]
 max_polyphony = 4
+
+[node name="Interactions" type="Node2D" parent="." unique_id=553689652]
+script = ExtResource("10_d2wvv")
+
+[node name="HurtBox" parent="Interactions" unique_id=952076526 instance=ExtResource("10_y4r1p")]
+collision_mask = 256
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/HurtBox" unique_id=301259199]
+position = Vector2(0, 16)
+shape = SubResource("CircleShape2D_d2wvv")
+debug_color = Color(0.99607843, 0, 0, 0.41960785)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1109902664]
