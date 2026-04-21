@@ -1,11 +1,14 @@
 class_name Player extends CharacterBody2D
 
 var cardinal_direction: Vector2 = Vector2.DOWN
+const DIR_4 = [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]
 var direction: Vector2 = Vector2.ZERO
 
-@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var player_sprite: Sprite2D = $PlayerSprite
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var state_machine: PlayerStateMachine = $StateMachine
+
+signal DirectionChanged(new_direction: Vector2)
 
 
 func _ready() -> void:
@@ -15,8 +18,10 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	direction.x = Input.get_action_strength("right") - Input.get_action_strength("left")
-	direction.y = Input.get_action_strength("down") - Input.get_action_strength("up")
+	direction = Vector2(
+		Input.get_axis("left", "right"),
+		Input.get_axis("up","down")
+	).normalized()
 	
 	pass
 
@@ -25,10 +30,11 @@ func _physics_process(delta: float) -> void:
 
 
 func SetDirection() -> bool:
-	var new_dir: Vector2 = cardinal_direction
-	
 	if direction == Vector2.ZERO:
 		return false
+	
+	var direction_id: int = int( round( (direction + cardinal_direction * 0.1).angle() / TAU * DIR_4.size() ) )
+	var new_dir = DIR_4[direction_id]
 	
 	if direction.y == 0:
 		new_dir = Vector2.LEFT if direction.x < 0 else Vector2.RIGHT
@@ -40,7 +46,9 @@ func SetDirection() -> bool:
 	
 	cardinal_direction = new_dir
 	
-	sprite_2d.scale.x = -1 if cardinal_direction == Vector2.LEFT else 1
+	DirectionChanged.emit(new_dir)
+	
+	player_sprite.scale.x = -1 if cardinal_direction == Vector2.LEFT else 1
 	
 	return true
 
