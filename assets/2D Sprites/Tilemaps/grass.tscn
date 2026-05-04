@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://rcavr51uf4g1"]
 
 [ext_resource type="Texture2D" uid="uid://ncw3p0hgqb5p" path="res://assets/2D Sprites/Tilemaps/Grass.png" id="1_ya75n"]
+[ext_resource type="Script" uid="uid://ckx1lr6lrkrt0" path="res://scripts/General/level_tilemap.gd" id="2_k8xa5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a5y5o"]
 texture = ExtResource("1_ya75n")
@@ -476,3 +477,6 @@ sources/0 = SubResource("TileSetAtlasSource_a5y5o")
 z_index = -1
 use_parent_material = true
 tile_set = SubResource("TileSet_fmd5f")
+rendering_quadrant_size = 32
+physics_quadrant_size = 32
+script = ExtResource("2_k8xa5")

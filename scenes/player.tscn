@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://cniwcff18awo" path="res://assets/Audio/Player/SwordSwoosh.wav" id="8_smehm"]
 [ext_resource type="Script" uid="uid://6yobk06nb7hf" path="res://scripts/Player/player_interactions.gd" id="10_d2wvv"]
 [ext_resource type="PackedScene" uid="uid://bsjw5t21ogiaa" path="res://scenes/General/HurtBox.tscn" id="10_y4r1p"]
+[ext_resource type="Script" uid="uid://c5l5o7xan7tob" path="res://scripts/Player/player_camera.gd" id="12_3v2ag"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_maef2"]
 
@@ -541,3 +542,9 @@ max_polyphony = 4
 script = ExtResource("10_d2wvv")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1109902664]
+limit_left = -500
+limit_top = -300
+limit_right = 500
+limit_bottom = 300
+editor_draw_limits = true
+script = ExtResource("12_3v2ag")
