@@ -1,4 +1,4 @@
-class_name State_Idle extends State
+class_name StateIdle extends State
 
 @onready var walk: State = $"../Walk"
 @onready var attack: State = $"../Attack"
