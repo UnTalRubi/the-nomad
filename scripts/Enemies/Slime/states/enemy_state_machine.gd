@@ -1,12 +1,13 @@
-class_name PlayerStateMachine extends Node
+class_name EnemyStateMachine extends Node
 
-var states: Array [State]
-var prev_state:  State
-var current_state: State
+var states: Array [EnemyState]
+var prev_state:  EnemyState
+var current_state: EnemyState
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
+	
 	pass
 
 
@@ -22,29 +23,26 @@ func _physics_process(delta: float) -> void:
 	pass
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	ChangeState(current_state.HandleInput(event))
+func Initialize(_enemy: Enemy) -> void:
+	states = []
+	
+	for c in get_children():
+		if c is EnemyState:
+			states.append(c)
+	
+	for s in states:
+		s.enemy = _enemy
+		s.state_machine = self
+		s.init()
+	
+	if states.size() > 0:
+		ChangeState(states[0])
+		process_mode = Node.PROCESS_MODE_INHERIT
 	
 	pass
 
 
-func Initialize(_player: Player) -> void:
-	states = []
-	
-	for c in get_children():
-		if c is State:
-			states.append(c)
-	
-	if states.size() > 0:
-		states[0].player = _player
-		
-		ChangeState(states[0])
-		
-		process_mode = Node.PROCESS_MODE_INHERIT
-		
-
-
-func ChangeState(new_state: State) -> void:
+func ChangeState(new_state: EnemyState) -> void:
 	if new_state == null || new_state == current_state:
 		return
 	
@@ -55,3 +53,5 @@ func ChangeState(new_state: State) -> void:
 	current_state = new_state
 	
 	current_state.Enter()
+	
+	pass

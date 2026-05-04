@@ -1,7 +1,7 @@
 class_name Player extends CharacterBody2D
 
-var cardinal_direction: Vector2 = Vector2.DOWN
 const DIR_4 = [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]
+var cardinal_direction: Vector2 = Vector2.DOWN
 var direction: Vector2 = Vector2.ZERO
 
 @onready var player_sprite: Sprite2D = $PlayerSprite
@@ -12,12 +12,14 @@ signal DirectionChanged(new_direction: Vector2)
 
 
 func _ready() -> void:
+	PlayerManager.player = self
+	
 	state_machine.Initialize(self)
 	
 	pass
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	direction = Vector2(
 		Input.get_axis("left", "right"),
 		Input.get_axis("up","down")
@@ -25,8 +27,10 @@ func _process(delta: float) -> void:
 	
 	pass
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	move_and_slide()
+	
+	pass
 
 
 func SetDirection() -> bool:
