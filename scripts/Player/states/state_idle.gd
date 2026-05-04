@@ -13,6 +13,7 @@ func Init() -> void:
 # What happens when the player enters a state
 func Enter() -> void:
 	player.UpdateAnimation("idle")
+	
 	pass
 
 
