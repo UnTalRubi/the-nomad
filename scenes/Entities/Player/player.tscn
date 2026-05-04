@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://5t0pcfyj7ou6" path="res://scripts/Player/player.gd" id="1_dqkch"]
 [ext_resource type="Script" uid="uid://b464evn2dh22w" path="res://scripts/Player/states/state_idle.gd" id="2_g2els"]
 [ext_resource type="Texture2D" uid="uid://g4cjl7tkuwvh" path="res://assets/2D Sprites/Player/AttackSprite.png" id="3_fjrip"]
-[ext_resource type="Script" uid="uid://buixki6l83g5q" path="res://scripts/Player/states/player_state_machine.gd" id="3_qlg0r"]
+[ext_resource type="Script" uid="uid://buixki6l83g5q" path="res://scripts/Player/player_state_machine.gd" id="3_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://dipf6gl6ecwaw" path="res://assets/2D Sprites/Player/Shadow.png" id="3_ur7pv"]
 [ext_resource type="Script" uid="uid://2kvusckodslg" path="res://scripts/Player/states/state_walk.gd" id="5_qlg0r"]
 [ext_resource type="Script" uid="uid://cyolwyk37spxk" path="res://scripts/Player/states/state_attack.gd" id="6_tuyoq"]

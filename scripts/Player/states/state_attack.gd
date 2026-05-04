@@ -72,6 +72,8 @@ func HandleInput(_event: InputEvent) -> State:
 	
 	return null
 
+
 func EndAttack(_newAnimName: String) -> void:
 	attacking = false
 	
+	pass
