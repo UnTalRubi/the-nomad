@@ -33,7 +33,7 @@ func Initialize(_enemy: Enemy) -> void:
 	for s in states:
 		s.enemy = _enemy
 		s.state_machine = self
-		s.init()
+		s.Init()
 	
 	if states.size() > 0:
 		ChangeState(states[0])

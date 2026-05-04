@@ -13,6 +13,12 @@ var attacking: bool = false
 @onready var hurt_box: HurtBox = %AttackHurtBox
 
 
+# What happens when this state is initialized
+func Init() -> void:
+	
+	pass
+
+
 # What happens when the player enters a state
 func Enter() -> void:
 	player.UpdateAnimation("attack")

@@ -10,6 +10,12 @@ var _timer: float = 0.0
 @export var next_state: EnemyState
 
 
+# What happens when this state is initialized
+func Init() -> void:
+	
+	pass
+
+
 # What happens when the enemy enters a state
 func Enter() -> void:
 	enemy.velocity = Vector2.ZERO

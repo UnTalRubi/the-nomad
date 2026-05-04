@@ -6,7 +6,7 @@ var state_machine: EnemyStateMachine
 
 
 # What happens when this state is initialized
-func init() -> void:
+func Init() -> void:
 	
 	pass
 

@@ -14,8 +14,8 @@ var invulnerable: bool = false
 @onready var state_machine: EnemyStateMachine = $EnemyStateMachine
 
 signal DirectionChanged(new_direction: Vector2)
-signal EnemyDamaged()
-signal EnemyDestroyed()
+signal EnemyDamaged(hurt_box: HurtBox)
+signal EnemyDestroyed(hurt_box: HurtBox)
 
 
 func _ready() -> void:
@@ -75,14 +75,14 @@ func AnimDirection() -> String:
 		return "side"
 
 
-func _TakeDamage(damage: int) -> void:
+func _TakeDamage(hurt_box: HurtBox) -> void:
 	if invulnerable == true:
 		return
 	
-	hp -= damage
+	hp -= hurt_box.damage
 	if hp > 0:
-		EnemyDamaged.emit()
+		EnemyDamaged.emit(hurt_box)
 	else:
-		EnemyDestroyed.emit()
+		EnemyDestroyed.emit(hurt_box)
 	
 	pass

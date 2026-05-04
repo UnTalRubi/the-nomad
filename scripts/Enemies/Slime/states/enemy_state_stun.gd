@@ -1,27 +1,30 @@
 class_name EnemyStateStun extends EnemyState
 
+var _damage_position: Vector2
 var _direction: Vector2
 var _animation_finished: bool = false
 
 @export var anim_name: String = "stun"
-@export var knockback_speed: float = 200.0
+@export var knockback_speed: float = 300.0
 @export var decelerate_speed: float = 10.0
 
 @export_category("AI")
 @export var next_state: EnemyState
 
 
-func init() -> void:
+# What happens when this state is initialized
+func Init() -> void:
 	enemy.EnemyDamaged.connect(_OnEnemyDamaged)
 	
 	pass
+
 
 # What happens when the enemy enters a state
 func Enter() -> void:
 	enemy.invulnerable = true
 	_animation_finished = false
 	
-	_direction = enemy.global_position.direction_to(enemy.player.global_position)
+	_direction = enemy.global_position.direction_to(_damage_position)
 	
 	enemy.SetDirection(_direction)
 	enemy.velocity = _direction * -knockback_speed
@@ -56,7 +59,8 @@ func Physics(_delta: float) -> EnemyState:
 	return null
 
 
-func _OnEnemyDamaged() -> void:
+func _OnEnemyDamaged(hurt_box: HurtBox) -> void:
+	_damage_position = hurt_box.global_position
 	state_machine.ChangeState(self)
 	
 	pass

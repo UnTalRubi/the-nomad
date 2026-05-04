@@ -13,6 +13,12 @@ var _direction: Vector2
 @export var next_state: EnemyState
 
 
+# What happens when this state is initialized
+func Init() -> void:
+	
+	pass
+
+
 # What happens when the enemy enters a state
 func Enter() -> void:
 	_timer = randi_range(state_cycles_min, state_cycles_max) * state_animation_duration

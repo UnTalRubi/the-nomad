@@ -11,7 +11,10 @@
 [ext_resource type="AudioStream" uid="uid://cniwcff18awo" path="res://assets/Audio/Player/SwordSwoosh.wav" id="8_smehm"]
 [ext_resource type="Script" uid="uid://6yobk06nb7hf" path="res://scripts/Player/player_interactions.gd" id="10_d2wvv"]
 [ext_resource type="PackedScene" uid="uid://bsjw5t21ogiaa" path="res://scenes/General/HurtBox.tscn" id="10_y4r1p"]
+[ext_resource type="Script" uid="uid://bqmtd6e3km1dw" path="res://scripts/Player/states/state_stun.gd" id="11_bso75"]
 [ext_resource type="Script" uid="uid://c5l5o7xan7tob" path="res://scripts/Player/player_camera.gd" id="12_3v2ag"]
+[ext_resource type="PackedScene" uid="uid://bukrkg2ewt0tr" path="res://scenes/General/HitBox.tscn" id="13_xygul"]
+[ext_resource type="AudioStream" uid="uid://bytcm4esdla7x" path="res://assets/Audio/Player/hit_player.wav" id="14_2qimy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_maef2"]
 
@@ -412,6 +415,54 @@ tracks/0/keys = {
 "values": [3, 5]
 }
 
+[sub_resource type="Animation" id="Animation_xygul"]
+resource_name = "stun_down"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [30]
+}
+
+[sub_resource type="Animation" id="Animation_bso75"]
+resource_name = "stun_side"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [32]
+}
+
+[sub_resource type="Animation" id="Animation_ce6bo"]
+resource_name = "stun_up"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [31]
+}
+
 [sub_resource type="Animation" id="Animation_tuyoq"]
 resource_name = "walk_down"
 length = 0.3
@@ -472,9 +523,83 @@ _data = {
 &"idle_down": SubResource("Animation_qhqgy"),
 &"idle_side": SubResource("Animation_dqkch"),
 &"idle_up": SubResource("Animation_qlg0r"),
+&"stun_down": SubResource("Animation_xygul"),
+&"stun_side": SubResource("Animation_bso75"),
+&"stun_up": SubResource("Animation_ce6bo"),
 &"walk_down": SubResource("Animation_tuyoq"),
 &"walk_side": SubResource("Animation_fjrip"),
 &"walk_up": SubResource("Animation_smehm")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2qimy"]
+radius = 8.0
+height = 34.0
+
+[sub_resource type="Animation" id="Animation_ulsgw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ekkwm"]
+resource_name = "damaged"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.20000002, 0.3, 0.40000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.39215687), Color(1, 1, 1, 1), Color(1, 1, 1, 0.5882353), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Audio/AudioStreamPlayer2D")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("14_2qimy")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/1/use_blend = true
+
+[sub_resource type="Animation" id="Animation_t33qq"]
+resource_name = "default"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_js5ej"]
+_data = {
+&"RESET": SubResource("Animation_ulsgw"),
+&"damaged": SubResource("Animation_ekkwm"),
+&"default": SubResource("Animation_t33qq")
 }
 
 [node name="Player" type="CharacterBody2D" unique_id=949907160]
@@ -533,6 +658,9 @@ script = ExtResource("5_qlg0r")
 script = ExtResource("6_tuyoq")
 attack_sound = ExtResource("8_smehm")
 
+[node name="Stun" type="Node" parent="StateMachine" unique_id=671743378]
+script = ExtResource("11_bso75")
+
 [node name="Audio" type="Node2D" parent="." unique_id=1801048093]
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Audio" unique_id=422845188]
@@ -548,3 +676,14 @@ limit_right = 500
 limit_bottom = 300
 editor_draw_limits = true
 script = ExtResource("12_3v2ag")
+
+[node name="HitBox" parent="." unique_id=1560805701 instance=ExtResource("13_xygul")]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=618815369]
+position = Vector2(0, -17)
+shape = SubResource("CapsuleShape2D_2qimy")
+debug_color = Color(0.70511127, 0.489568, 0, 0.41960785)
+
+[node name="EffectAnimationPlayer" type="AnimationPlayer" parent="." unique_id=59923237]
+libraries/ = SubResource("AnimationLibrary_js5ej")
