@@ -1,5 +1,7 @@
 class_name StateAttack extends State
 
+var attacking: bool = false
+
 @export var attack_sound: AudioStream
 @export_range(1,20,0.5) var decelerate_speed: float = 5.0
 
@@ -10,7 +12,11 @@ class_name StateAttack extends State
 @onready var audio: AudioStreamPlayer2D = $"../../Audio/AudioStreamPlayer2D"
 @onready var hurt_box: HurtBox = %AttackHurtBox
 
-var attacking: bool = false
+
+# What happens when this state is initialized
+func Init() -> void:
+	
+	pass
 
 
 # What happens when the player enters a state
@@ -43,8 +49,8 @@ func Exit() -> void:
 
 
 # What happens during the _process in a state
-func Process(_delta: float) -> State:
-	player.velocity -= player.velocity * decelerate_speed * _delta
+func Process(delta: float) -> State:
+	player.velocity -= player.velocity * decelerate_speed * delta
 	
 	if attacking == false:
 		if player.direction == Vector2.ZERO:

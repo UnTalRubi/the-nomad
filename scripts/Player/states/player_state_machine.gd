@@ -28,20 +28,26 @@ func _unhandled_input(event: InputEvent) -> void:
 	pass
 
 
-func Initialize(_player: Player) -> void:
+func Initialize(player: Player) -> void:
 	states = []
 	
 	for c in get_children():
 		if c is State:
 			states.append(c)
 	
-	if states.size() > 0:
-		states[0].player = _player
-		
-		ChangeState(states[0])
-		
-		process_mode = Node.PROCESS_MODE_INHERIT
-		
+	if states.size() == 0:
+		return
+	
+	states[0].player = player
+	states[0].state_machine = self
+	
+	for state in states:
+		state.Init()
+	
+	ChangeState(states[0])
+	process_mode = Node.PROCESS_MODE_INHERIT
+	
+	pass
 
 
 func ChangeState(new_state: State) -> void:
@@ -55,3 +61,5 @@ func ChangeState(new_state: State) -> void:
 	current_state = new_state
 	
 	current_state.Enter()
+	
+	pass

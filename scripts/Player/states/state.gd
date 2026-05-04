@@ -2,9 +2,16 @@ class_name State extends Node
 
 # Reference to the player this State belongs to
 static var player: Player
+static var state_machine: PlayerStateMachine
 
 
 func _ready() -> void:
+	
+	pass
+
+
+# What happens when this state is initialized
+func Init() -> void:
 	
 	pass
 
