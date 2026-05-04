@@ -1,4 +1,4 @@
-class_name State_Attack extends State
+class_name StateAttack extends State
 
 @export var attack_sound: AudioStream
 @export_range(1,20,0.5) var decelerate_speed: float = 5.0

@@ -15,6 +15,10 @@ run/main_scene="uid://b8xxudkbmf6ac"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+LevelManager="*uid://daiajrefnx53k"
+
 [display]
 
 window/size/viewport_width=480
