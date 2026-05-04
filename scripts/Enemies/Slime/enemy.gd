@@ -10,17 +10,20 @@ var invulnerable: bool = false
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-#@onready var hit_box: HitBox = $HitBox
+@onready var hit_box: HitBox = $HitBox
 @onready var state_machine: EnemyStateMachine = $EnemyStateMachine
 
 signal DirectionChanged(new_direction: Vector2)
 signal EnemyDamaged()
+signal EnemyDestroyed()
 
 
 func _ready() -> void:
 	state_machine.Initialize(self)
 	
 	player = PlayerManager.player
+	
+	hit_box.Damaged.connect(_TakeDamage)
 	
 	pass
 
@@ -70,3 +73,16 @@ func AnimDirection() -> String:
 		return "up"
 	else: 
 		return "side"
+
+
+func _TakeDamage(damage: int) -> void:
+	if invulnerable == true:
+		return
+	
+	hp -= damage
+	if hp > 0:
+		EnemyDamaged.emit()
+	else:
+		EnemyDestroyed.emit()
+	
+	pass
