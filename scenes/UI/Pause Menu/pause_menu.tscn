@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dx0fo5dsxtqm3"]
+
+[ext_resource type="Script" uid="uid://div4q35mv1xnj" path="res://scripts/UI/pause_menu.gd" id="1_axar6"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=2142479221]
+process_mode = 3
+script = ExtResource("1_axar6")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1872659301]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.11119685, 0.11119685, 0.11119679, 0.5882353)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=978551588]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -33.0
+offset_right = 80.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ButtonSave" type="Button" parent="VBoxContainer" unique_id=1293858644]
+layout_mode = 2
+text = "SAVE
+"
+
+[node name="ButtonLoad" type="Button" parent="VBoxContainer" unique_id=508999197]
+layout_mode = 2
+text = "LOAD"
+
+[node name="Label" type="Label" parent="." unique_id=1186277418]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -24.0
+offset_top = 56.0
+offset_right = 23.0
+offset_bottom = 79.0
+grow_horizontal = 2
+text = "Pause"

@@ -1,14 +1,19 @@
-class_name State_Walk extends State
+class_name StateIdle extends State
 
-@export var move_speed: float = 100.0
-
-@onready var idle: State = $"../Idle"
+@onready var walk: State = $"../Walk"
 @onready var attack: State = $"../Attack"
+
+
+# What happens when this state is initialized
+func Init() -> void:
+	
+	pass
 
 
 # What happens when the player enters a state
 func Enter() -> void:
-	player.UpdateAnimation("walk")
+	player.UpdateAnimation("idle")
+	
 	pass
 
 
@@ -20,13 +25,10 @@ func Exit() -> void:
 
 # What happens during the _process in a state
 func Process(_delta: float) -> State:
-	if player.direction == Vector2.ZERO:
-		return idle
+	if player.direction != Vector2.ZERO:
+		return walk
 	
-	player.velocity = player.direction * move_speed
-	
-	if player.SetDirection():
-		player.UpdateAnimation("walk")
+	player.velocity = Vector2.ZERO
 	
 	return null
 
@@ -38,8 +40,8 @@ func Physics(_delta: float) -> State:
 
 
 # What happens with input events in a state
-func HandleInput(_event: InputEvent) -> State:
-	if _event.is_action_pressed("attack"):
+func HandleInput(event: InputEvent) -> State:
+	if event.is_action_pressed("attack"):
 		return attack
 	
 	return null

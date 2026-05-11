@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bd5fogpnfwjrt"]
+
+[ext_resource type="Script" uid="uid://unqmtxokvswa" path="res://scripts/General/level_transition.gd" id="1_c3fhs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x1vyg"]
+resource_local_to_scene = true
+size = Vector2(32, 64)
+
+[node name="LevelTransition" type="Area2D" unique_id=67604865]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_c3fhs")
+snap_to_grid = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1705519859]
+position = Vector2(-16, 0)
+shape = SubResource("RectangleShape2D_x1vyg")
+debug_color = Color(0.7411765, 0.46666667, 0, 0.6666667)
