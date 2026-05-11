@@ -45,3 +45,6 @@ position = Vector2(288, 216)
 
 [node name="PlayerSpawn" parent="." unique_id=853584643 instance=ExtResource("4_mm0a5")]
 position = Vector2(272, 72)
+
+[node name="Slime2" parent="." unique_id=937814679 instance=ExtResource("4_q8s1k")]
+position = Vector2(296, 136)
