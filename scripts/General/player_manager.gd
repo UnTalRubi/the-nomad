@@ -18,6 +18,15 @@ func AddPlayerInstance() -> void:
 	pass
 
 
+func SetHealth(hp: int, max_hp:int) -> void:
+	player.max_hp = max_hp
+	player.hp = hp
+	
+	player.UpdateHP(0)
+	
+	pass
+
+
 func SetPlayerPosition(_new_pos: Vector2) -> void:
 	player.global_position = _new_pos
 	

@@ -29,6 +29,7 @@ offset_left = 8.0
 offset_top = 16.0
 offset_right = 136.0
 offset_bottom = 36.0
+mouse_filter = 2
 theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 2
 
