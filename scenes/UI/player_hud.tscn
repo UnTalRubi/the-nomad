@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dc4ktw3f3v1o3" path="res://scenes/UI/player_heart.tscn" id="2_r6s25"]
 
 [node name="PlayerHud" type="CanvasLayer" unique_id=1619075274]
+layer = 2
 script = ExtResource("1_r6s25")
 
 [node name="Control" type="Control" parent="." unique_id=252725069]
