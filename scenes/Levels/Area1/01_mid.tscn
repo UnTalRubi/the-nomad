@@ -52,10 +52,6 @@ item_data = ExtResource("7_3xgef")
 position = Vector2(480, 288)
 item_data = ExtResource("8_fnqxi")
 
-[node name="ItemPickup5" parent="." unique_id=833165880 instance=ExtResource("6_3e4d7")]
-position = Vector2(504, 152)
-item_data = ExtResource("9_steeb")
-
 [node name="ItemPickup3" parent="." unique_id=941550657 instance=ExtResource("6_3e4d7")]
 position = Vector2(384, 184)
 item_data = ExtResource("8_fnqxi")
@@ -63,3 +59,7 @@ item_data = ExtResource("8_fnqxi")
 [node name="ItemPickup4" parent="." unique_id=324110830 instance=ExtResource("6_3e4d7")]
 position = Vector2(496, 224)
 item_data = ExtResource("9_x1x2k")
+
+[node name="ItemPickup5" parent="." unique_id=833165880 instance=ExtResource("6_3e4d7")]
+position = Vector2(504, 152)
+item_data = ExtResource("9_steeb")

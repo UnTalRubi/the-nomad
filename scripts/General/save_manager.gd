@@ -22,6 +22,7 @@ var current_save: Dictionary = {
 func SaveGame() -> void:
 	UpdatePlayerData()
 	UpdateScenePath()
+	UpdateItemData()
 	
 	var file := FileAccess.open(SAVE_PATH + "save.sav", FileAccess.WRITE)
 	
@@ -48,6 +49,7 @@ func LoadGame() -> void:
 	
 	PlayerManager.SetPlayerPosition(Vector2(current_save.player.pos_x, current_save.player.pos_y))
 	PlayerManager.SetHealth(current_save.player.hp, current_save.player.max_hp)
+	PlayerManager.INVENTORY_DATA.ParseSaveData(current_save.items)
 	
 	await LevelManager.LevelLoaded
 	
@@ -63,6 +65,8 @@ func UpdatePlayerData() -> void:
 	current_save.player.max_hp = p.max_hp
 	current_save.player.pos_x = p.global_position.x
 	current_save.player.pos_y = p.global_position.y
+	
+	pass
 
 
 func UpdateScenePath() -> void:
@@ -73,3 +77,11 @@ func UpdateScenePath() -> void:
 			p = c.scene_file_path
 	
 	current_save.scene_path = p
+	
+	pass
+
+
+func UpdateItemData() -> void:
+	current_save.items = PlayerManager.INVENTORY_DATA.GetSaveData()
+	
+	pass

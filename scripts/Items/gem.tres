@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bjrch8pt5syta"]
 
 [ext_resource type="Script" uid="uid://dxbwc44aiy0ti" path="res://scripts/Items/item_data.gd" id="1_jbyft"]
+[ext_resource type="Script" uid="uid://c6oecpciwvbii" path="res://scripts/Items/ItemEffects/item_effect.gd" id="1_pwq73"]
 [ext_resource type="Texture2D" uid="uid://c8vqsipsjxvr5" path="res://assets/2D Sprites/Items/items.png" id="2_qn63b"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pwq73"]
