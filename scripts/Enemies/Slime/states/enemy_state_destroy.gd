@@ -1,5 +1,7 @@
 class_name EnemyStateDestroy extends EnemyState
 
+const PICKUP = preload("res://scenes/Entities/Items/item_pickup.tscn")
+
 var _damage_position: Vector2
 var _direction: Vector2
 
@@ -9,6 +11,8 @@ var _direction: Vector2
 
 @export_category("AI")
 
+@export_category("Item Drops")
+@export var drops: Array[DropData]
 
 # What happens when this state is initialized
 func Init() -> void:
@@ -27,6 +31,10 @@ func Enter() -> void:
 	
 	enemy.UpdateAnimation(anim_name)
 	enemy.animation_player.animation_finished.connect(_OnAnimationFinished)
+	
+	DisableHurtBox()
+	
+	DropItems()
 	
 	pass
 
@@ -60,4 +68,33 @@ func _OnEnemyDestroyed(hurt_box: HurtBox) -> void:
 func _OnAnimationFinished(_a: String) -> void:
 	enemy.queue_free()
 	
+	pass
+
+func DisableHurtBox() -> void:
+	var hurt_box: HurtBox = enemy.get_node_or_null("HurtBox")
+	if hurt_box:
+		hurt_box.monitoring = false
+	
+	pass
+
+
+func DropItems() -> void:
+	if drops.size() == 0:
+		return
+	
+	for i in drops.size():
+		if drops[i] == null or drops[i].item == null:
+			continue
+		
+		var drop_count: int = drops[i].GetDropCount()
+		
+		for j in drop_count:
+			var drop: ItemPickup = PICKUP.instantiate() as ItemPickup
+			
+			drop.item_data = drops[i].item
+			
+			enemy.get_parent().call_deferred("add_child", drop)
+			
+			drop.global_position = enemy.global_position
+			drop.velocity = enemy.velocity.rotated(randf_range(-1.5, 1.5)) * randf_range(0.9, 1.5)
 	pass
