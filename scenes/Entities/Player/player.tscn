@@ -10,10 +10,10 @@
 [ext_resource type="Script" uid="uid://cyolwyk37spxk" path="res://scripts/Player/States/state_attack.gd" id="6_tuyoq"]
 [ext_resource type="AudioStream" uid="uid://cniwcff18awo" path="res://assets/Audio/Player/SwordSwoosh.wav" id="8_smehm"]
 [ext_resource type="Script" uid="uid://6yobk06nb7hf" path="res://scripts/Player/player_interactions.gd" id="10_d2wvv"]
-[ext_resource type="PackedScene" uid="uid://bsjw5t21ogiaa" path="res://scenes/General/HurtBox.tscn" id="10_y4r1p"]
+[ext_resource type="PackedScene" uid="uid://bsjw5t21ogiaa" path="res://scenes/General/hurt_box.tscn" id="10_y4r1p"]
 [ext_resource type="Script" uid="uid://bqmtd6e3km1dw" path="res://scripts/Player/States/state_stun.gd" id="11_bso75"]
 [ext_resource type="Script" uid="uid://c5l5o7xan7tob" path="res://scripts/Player/player_camera.gd" id="12_3v2ag"]
-[ext_resource type="PackedScene" uid="uid://bukrkg2ewt0tr" path="res://scenes/General/HitBox.tscn" id="13_xygul"]
+[ext_resource type="PackedScene" uid="uid://bukrkg2ewt0tr" path="res://scenes/General/hit_box.tscn" id="13_xygul"]
 [ext_resource type="AudioStream" uid="uid://bytcm4esdla7x" path="res://assets/Audio/Player/hit_player.wav" id="14_2qimy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_maef2"]
