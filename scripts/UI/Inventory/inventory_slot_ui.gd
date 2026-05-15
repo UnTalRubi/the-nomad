@@ -11,6 +11,7 @@ func _ready() -> void:
 	label.text = ""
 	focus_entered.connect(ItemFocused)
 	focus_exited.connect(ItemUnfocused)
+	pressed.connect(ItemPressed)
 	
 	pass
 
@@ -39,3 +40,14 @@ func ItemUnfocused() -> void:
 	PauseMenu.UpdateItemDescription("")
 	
 	pass
+
+
+func ItemPressed() -> void:
+	if slot_data:
+		if slot_data.item_data:
+			var was_used = slot_data.item_data.use()
+			if was_used == false:
+				return
+			
+			slot_data.quantity -= 1
+			label.text = str(slot_data.quantity)

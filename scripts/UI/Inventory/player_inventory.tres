@@ -2,29 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cktuwt14db3ys" path="res://scripts/UI/Inventory/inventory_data.gd" id="1_uanuq"]
 [ext_resource type="Script" uid="uid://c87r025tp0id6" path="res://scripts/UI/Inventory/slot_data.gd" id="2_e2783"]
-[ext_resource type="Resource" uid="uid://bjrch8pt5syta" path="res://scripts/Items/gem.tres" id="3_e2783"]
-[ext_resource type="Resource" uid="uid://cmouqh6tbi0ig" path="res://scripts/Items/potion.tres" id="4_rjru7"]
-[ext_resource type="Resource" uid="uid://eqloamsdrp4l" path="res://scripts/Items/stone.tres" id="5_h5wex"]
-
-[sub_resource type="Resource" id="Resource_n6jtw"]
-script = ExtResource("2_e2783")
-item_data = ExtResource("3_e2783")
-quantity = 30
-metadata/_custom_type_script = "uid://c87r025tp0id6"
-
-[sub_resource type="Resource" id="Resource_ep2nc"]
-script = ExtResource("2_e2783")
-item_data = ExtResource("4_rjru7")
-quantity = 3
-metadata/_custom_type_script = "uid://c87r025tp0id6"
-
-[sub_resource type="Resource" id="Resource_nq03f"]
-script = ExtResource("2_e2783")
-item_data = ExtResource("5_h5wex")
-quantity = 5
-metadata/_custom_type_script = "uid://c87r025tp0id6"
 
 [resource]
 script = ExtResource("1_uanuq")
-slots = Array[ExtResource("2_e2783")]([SubResource("Resource_n6jtw"), null, null, null, SubResource("Resource_ep2nc"), null, SubResource("Resource_nq03f"), null, null, null])
+slots = Array[ExtResource("2_e2783")]([null, null, null, null, null, null, null, null])
 metadata/_custom_type_script = "uid://cktuwt14db3ys"

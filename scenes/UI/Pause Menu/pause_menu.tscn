@@ -38,6 +38,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = 8.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -62,37 +64,33 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -240.0
-offset_top = 41.0
-offset_right = -32.0
-offset_bottom = 75.0
+offset_left = -216.0
+offset_top = -103.0
+offset_right = -8.0
+offset_bottom = -71.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_font_sizes/font_size = 10
-text = "Rare stone used for trading."
 horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=2136169566]
 layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -236.0
-offset_top = -87.0
-offset_right = -40.0
-offset_bottom = 37.0
-grow_horizontal = 0
-grow_vertical = 2
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 48.0
+offset_top = 64.0
+offset_right = 208.0
+offset_bottom = 152.0
+grow_horizontal = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxTexture_fsje8")
 
 [node name="GridContainer" type="GridContainer" parent="Control/PanelContainer" unique_id=1372713369]
 layout_mode = 2
-columns = 5
+columns = 4
 script = ExtResource("3_fsje8")
 data = ExtResource("4_fuh0q")
 
@@ -102,43 +100,22 @@ layout_mode = 2
 [node name="InventorySlot2" parent="Control/PanelContainer/GridContainer" unique_id=1747887770 instance=ExtResource("3_f3lce")]
 layout_mode = 2
 
-[node name="InventorySlot3" parent="Control/PanelContainer/GridContainer" unique_id=996283896 instance=ExtResource("3_f3lce")]
+[node name="InventorySlot3" parent="Control/PanelContainer/GridContainer" unique_id=1454336022 instance=ExtResource("3_f3lce")]
 layout_mode = 2
 
-[node name="InventorySlot4" parent="Control/PanelContainer/GridContainer" unique_id=2103105718 instance=ExtResource("3_f3lce")]
+[node name="InventorySlot4" parent="Control/PanelContainer/GridContainer" unique_id=379521948 instance=ExtResource("3_f3lce")]
 layout_mode = 2
 
-[node name="InventorySlot5" parent="Control/PanelContainer/GridContainer" unique_id=559067393 instance=ExtResource("3_f3lce")]
+[node name="InventorySlot5" parent="Control/PanelContainer/GridContainer" unique_id=1219589863 instance=ExtResource("3_f3lce")]
 layout_mode = 2
 
-[node name="InventorySlot6" parent="Control/PanelContainer/GridContainer" unique_id=1991067607 instance=ExtResource("3_f3lce")]
+[node name="InventorySlot6" parent="Control/PanelContainer/GridContainer" unique_id=1554337884 instance=ExtResource("3_f3lce")]
 layout_mode = 2
 
-[node name="InventorySlot7" parent="Control/PanelContainer/GridContainer" unique_id=73107275 instance=ExtResource("3_f3lce")]
+[node name="InventorySlot7" parent="Control/PanelContainer/GridContainer" unique_id=2005209910 instance=ExtResource("3_f3lce")]
 layout_mode = 2
 
-[node name="InventorySlot8" parent="Control/PanelContainer/GridContainer" unique_id=1145349007 instance=ExtResource("3_f3lce")]
-layout_mode = 2
-
-[node name="InventorySlot9" parent="Control/PanelContainer/GridContainer" unique_id=1370962688 instance=ExtResource("3_f3lce")]
-layout_mode = 2
-
-[node name="InventorySlot10" parent="Control/PanelContainer/GridContainer" unique_id=508944903 instance=ExtResource("3_f3lce")]
-layout_mode = 2
-
-[node name="InventorySlot11" parent="Control/PanelContainer/GridContainer" unique_id=593728737 instance=ExtResource("3_f3lce")]
-layout_mode = 2
-
-[node name="InventorySlot12" parent="Control/PanelContainer/GridContainer" unique_id=367058375 instance=ExtResource("3_f3lce")]
-layout_mode = 2
-
-[node name="InventorySlot13" parent="Control/PanelContainer/GridContainer" unique_id=1579952476 instance=ExtResource("3_f3lce")]
-layout_mode = 2
-
-[node name="InventorySlot14" parent="Control/PanelContainer/GridContainer" unique_id=769996931 instance=ExtResource("3_f3lce")]
-layout_mode = 2
-
-[node name="InventorySlot15" parent="Control/PanelContainer/GridContainer" unique_id=2073593381 instance=ExtResource("3_f3lce")]
+[node name="InventorySlot8" parent="Control/PanelContainer/GridContainer" unique_id=1127364676 instance=ExtResource("3_f3lce")]
 layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=149020080]
@@ -148,7 +125,7 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 16.0
 offset_top = -46.0
-offset_right = 170.0
+offset_right = 150.0
 offset_bottom = -18.0
 grow_vertical = 0
 mouse_filter = 2
@@ -165,3 +142,6 @@ custom_minimum_size = Vector2(65, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "LOAD"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Control" unique_id=1848582194]
+max_polyphony = 4

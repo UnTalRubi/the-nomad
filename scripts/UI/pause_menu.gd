@@ -6,6 +6,7 @@ signal Hidden
 @onready var button_save: Button = $Control/HBoxContainer/ButtonSave
 @onready var button_load: Button = $Control/HBoxContainer/ButtonLoad
 @onready var item_description: Label = $Control/ItemDescription
+@onready var audio_stream_player: AudioStreamPlayer = $Control/AudioStreamPlayer
 
 var is_paused: bool = false
 
@@ -77,5 +78,12 @@ func OnLoadPressed() -> void:
 
 func UpdateItemDescription(new_text: String) -> void:
 	item_description.text = new_text
+	
+	pass
+
+
+func PlayAudio( audio: AudioStream) -> void:
+	audio_stream_player.stream = audio
+	audio_stream_player.play()
 	
 	pass
