@@ -1,7 +1,11 @@
 extends CanvasLayer
 
-@onready var button_save: Button = $VBoxContainer/ButtonSave
-@onready var button_load: Button = $VBoxContainer/ButtonLoad
+signal Shown
+signal Hidden
+
+@onready var button_save: Button = $Control/HBoxContainer/ButtonSave
+@onready var button_load: Button = $Control/HBoxContainer/ButtonLoad
+@onready var item_description: Label = $Control/ItemDescription
 
 var is_paused: bool = false
 
@@ -32,7 +36,7 @@ func ShowPauseMenu() -> void:
 	
 	visible = true
 	is_paused = true
-	button_save.grab_focus()
+	Shown.emit()
 	
 	pass
 
@@ -42,6 +46,7 @@ func HidePauseMenu() -> void:
 	
 	visible = false
 	is_paused = false
+	Hidden.emit()
 	
 	pass
 
@@ -66,5 +71,11 @@ func OnLoadPressed() -> void:
 	await LevelManager.LevelLoadStarted
 	
 	HidePauseMenu()
+	
+	pass
+
+
+func UpdateItemDescription(new_text: String) -> void:
+	item_description.text = new_text
 	
 	pass
