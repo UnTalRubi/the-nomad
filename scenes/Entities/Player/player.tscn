@@ -531,6 +531,8 @@ _data = {
 &"walk_up": SubResource("Animation_smehm")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bso75"]
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2qimy"]
 radius = 8.0
 height = 34.0
@@ -669,11 +671,22 @@ max_polyphony = 4
 [node name="Interactions" type="Node2D" parent="." unique_id=553689652]
 script = ExtResource("10_d2wvv")
 
+[node name="Area2D" type="Area2D" parent="Interactions" unique_id=1734514396]
+position = Vector2(0, 10)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Area2D" unique_id=2085586708]
+shape = SubResource("RectangleShape2D_bso75")
+debug_color = Color(0, 0.52156866, 0, 0.41960785)
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1109902664]
 limit_left = -500
 limit_top = -300
 limit_right = 500
 limit_bottom = 300
+limit_smoothed = true
 editor_draw_limits = true
 script = ExtResource("12_3v2ag")
 

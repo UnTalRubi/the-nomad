@@ -6,6 +6,8 @@ const INVENTORY_DATA: InventoryData = preload("res://scripts/UI/Inventory/player
 var player: Player
 var player_spawned: bool = false
 
+signal InteractPressed
+
 
 func _ready() -> void:
 	AddPlayerInstance()
