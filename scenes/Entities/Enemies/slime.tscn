@@ -3,23 +3,26 @@
 [ext_resource type="Texture2D" uid="uid://dipf6gl6ecwaw" path="res://assets/2D Sprites/Player/Shadow.png" id="1_4h3hm"]
 [ext_resource type="Script" uid="uid://daekoua4t0qqc" path="res://scripts/Enemies/Slime/enemy.gd" id="1_rsclg"]
 [ext_resource type="Texture2D" uid="uid://km0s6kymwwya" path="res://assets/2D Sprites/Enemies/Slime/Slime.png" id="2_rsclg"]
-[ext_resource type="PackedScene" uid="uid://bukrkg2ewt0tr" path="res://scenes/General/HitBox.tscn" id="2_xwkod"]
+[ext_resource type="PackedScene" uid="uid://bukrkg2ewt0tr" path="res://scenes/General/hit_box.tscn" id="2_xwkod"]
 [ext_resource type="Script" uid="uid://db18h2jnt4s6n" path="res://scripts/Enemies/Slime/enemy_state_machine.gd" id="4_5e7c5"]
 [ext_resource type="AudioStream" uid="uid://dyvel2tvx2rq8" path="res://assets/Audio/Enemies/hit_01.wav" id="5_fjpuj"]
 [ext_resource type="Script" uid="uid://crefwokd3204a" path="res://scripts/Enemies/Slime/States/enemy_state_idle.gd" id="5_krqgo"]
 [ext_resource type="AudioStream" uid="uid://oqmqg262usck" path="res://assets/Audio/Enemies/hit_00.wav" id="6_4qige"]
 [ext_resource type="Script" uid="uid://dwf2n46t2pill" path="res://scripts/Enemies/Slime/States/enemy_state_wander.gd" id="6_ipx1g"]
-[ext_resource type="PackedScene" uid="uid://bsjw5t21ogiaa" path="res://scenes/General/HurtBox.tscn" id="7_xo4y0"]
+[ext_resource type="PackedScene" uid="uid://bsjw5t21ogiaa" path="res://scenes/General/hurt_box.tscn" id="7_xo4y0"]
 [ext_resource type="Texture2D" uid="uid://0ioapveeor6v" path="res://assets/2D Sprites/Enemies/DestroySmoke.png" id="9_4qige"]
 [ext_resource type="Script" uid="uid://ddtunp6sx25po" path="res://scripts/Enemies/Slime/States/enemy_state_stun.gd" id="11_won52"]
 [ext_resource type="Script" uid="uid://c3ebtl5hwuqat" path="res://scripts/Enemies/Slime/States/enemy_state_destroy.gd" id="12_54lvk"]
+[ext_resource type="Script" uid="uid://c7d8gladqdwl6" path="res://scripts/Enemies/DropData/drop_data.gd" id="13_ttvro"]
+[ext_resource type="Resource" uid="uid://bjrch8pt5syta" path="res://scripts/Items/gem.tres" id="14_icorw"]
+[ext_resource type="Resource" uid="uid://cqensodfgyqxn" path="res://scripts/Items/apple.tres" id="15_mn4l8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b35jl"]
-radius = 15.0
+radius = 8.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5e7c5"]
-radius = 4.0
-height = 18.0
+radius = 3.0
+height = 14.0
 
 [sub_resource type="Animation" id="Animation_4h3hm"]
 length = 0.001
@@ -791,6 +794,18 @@ _data = {
 &"walk_up": SubResource("Animation_b35jl")
 }
 
+[sub_resource type="Resource" id="Resource_mn4l8"]
+script = ExtResource("13_ttvro")
+item = ExtResource("14_icorw")
+max_ammount = 4
+metadata/_custom_type_script = "uid://c7d8gladqdwl6"
+
+[sub_resource type="Resource" id="Resource_jp1ln"]
+script = ExtResource("13_ttvro")
+item = ExtResource("15_mn4l8")
+probability = 33.0
+metadata/_custom_type_script = "uid://c7d8gladqdwl6"
+
 [sub_resource type="Animation" id="Animation_ttvro"]
 length = 0.001
 tracks/0/type = "value"
@@ -852,6 +867,7 @@ _data = {
 }
 
 [node name="Slime" type="CharacterBody2D" unique_id=717299138]
+position = Vector2(0, 11)
 collision_layer = 256
 collision_mask = 16
 script = ExtResource("1_rsclg")
@@ -859,19 +875,21 @@ script = ExtResource("1_rsclg")
 [node name="HurtBox" parent="." unique_id=952076526 instance=ExtResource("7_xo4y0")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1584063065]
-position = Vector2(0, -7)
+position = Vector2(0, -13)
 shape = SubResource("CircleShape2D_b35jl")
 debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="HitBox" parent="." unique_id=1560805701 instance=ExtResource("2_xwkod")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1746151833]
-position = Vector2(0, -7)
+position = Vector2(0, -13)
 shape = SubResource("CircleShape2D_b35jl")
 debug_color = Color(0.70390874, 0.48857325, 0, 0.41960785)
 
 [node name="ShadowSprite2D" type="Sprite2D" parent="." unique_id=173707308]
 modulate = Color(0.27450982, 0.11372549, 0, 0.29411766)
+position = Vector2(0, -9.999999)
+scale = Vector2(0.7, 0.7)
 texture = ExtResource("1_4h3hm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1735082512]
@@ -881,6 +899,7 @@ hframes = 16
 vframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1473280526]
+position = Vector2(0, -11)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_5e7c5")
 
@@ -912,6 +931,7 @@ next_state = NodePath("../Idle")
 
 [node name="Destroy" type="Node" parent="EnemyStateMachine" unique_id=994225647]
 script = ExtResource("12_54lvk")
+drops = Array[ExtResource("13_ttvro")]([SubResource("Resource_mn4l8"), SubResource("Resource_jp1ln")])
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1346307731]
 max_polyphony = 4

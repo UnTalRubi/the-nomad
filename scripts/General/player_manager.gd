@@ -1,8 +1,12 @@
 extends Node
 
 const PLAYER = preload("uid://fxn5m22hau52")
+const INVENTORY_DATA: InventoryData = preload("res://scripts/UI/Inventory/player_inventory.tres")
+
 var player: Player
 var player_spawned: bool = false
+
+signal InteractPressed
 
 
 func _ready() -> void:

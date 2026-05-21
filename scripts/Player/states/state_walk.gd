@@ -49,4 +49,7 @@ func HandleInput(event: InputEvent) -> State:
 	if event.is_action_pressed("attack"):
 		return attack
 	
+	if event.is_action_pressed("interact"):
+		PlayerManager.InteractPressed.emit()
+	
 	return null

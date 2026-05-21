@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://eqloamsdrp4l"]
+
+[ext_resource type="Script" uid="uid://dxbwc44aiy0ti" path="res://scripts/Items/item_data.gd" id="1_5ocj2"]
+[ext_resource type="Script" uid="uid://c6oecpciwvbii" path="res://scripts/Items/ItemEffects/item_effect.gd" id="1_nahtg"]
+[ext_resource type="Texture2D" uid="uid://c4sjxv5dy2gw6" path="res://assets/2D Sprites/Items/items_sheet.png" id="3_nahtg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nahtg"]
+atlas = ExtResource("3_nahtg")
+region = Rect2(160, 496, 16, 16)
+
+[resource]
+script = ExtResource("1_5ocj2")
+name = "Stone"
+description = "Not valuable at all. You might as well thow them.a"
+texture = SubResource("AtlasTexture_nahtg")
+metadata/_custom_type_script = "uid://dxbwc44aiy0ti"

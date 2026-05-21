@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bukrkg2ewt0tr"]
 
-[ext_resource type="Script" uid="uid://vhumcudsbdoo" path="res://scripts/General/hit_box.gd" id="1_s1arr"]
+[ext_resource type="Script" uid="uid://vhumcudsbdoo" path="res://scripts/General/hit_box.gd" id="1_4ihpw"]
 
 [node name="HitBox" type="Area2D" unique_id=1560805701]
 collision_layer = 256
 collision_mask = 0
 monitoring = false
-script = ExtResource("1_s1arr")
+script = ExtResource("1_4ihpw")
