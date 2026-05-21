@@ -18,11 +18,11 @@
 [ext_resource type="Resource" uid="uid://cqensodfgyqxn" path="res://scripts/Items/apple.tres" id="15_mn4l8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b35jl"]
-radius = 15.0
+radius = 8.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5e7c5"]
-radius = 4.0
-height = 18.0
+radius = 3.0
+height = 14.0
 
 [sub_resource type="Animation" id="Animation_4h3hm"]
 length = 0.001
@@ -867,6 +867,7 @@ _data = {
 }
 
 [node name="Slime" type="CharacterBody2D" unique_id=717299138]
+position = Vector2(0, 11)
 collision_layer = 256
 collision_mask = 16
 script = ExtResource("1_rsclg")
@@ -874,19 +875,21 @@ script = ExtResource("1_rsclg")
 [node name="HurtBox" parent="." unique_id=952076526 instance=ExtResource("7_xo4y0")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1584063065]
-position = Vector2(0, -7)
+position = Vector2(0, -13)
 shape = SubResource("CircleShape2D_b35jl")
 debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="HitBox" parent="." unique_id=1560805701 instance=ExtResource("2_xwkod")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1746151833]
-position = Vector2(0, -7)
+position = Vector2(0, -13)
 shape = SubResource("CircleShape2D_b35jl")
 debug_color = Color(0.70390874, 0.48857325, 0, 0.41960785)
 
 [node name="ShadowSprite2D" type="Sprite2D" parent="." unique_id=173707308]
 modulate = Color(0.27450982, 0.11372549, 0, 0.29411766)
+position = Vector2(0, -9.999999)
+scale = Vector2(0.7, 0.7)
 texture = ExtResource("1_4h3hm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1735082512]
@@ -896,6 +899,7 @@ hframes = 16
 vframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1473280526]
+position = Vector2(0, -11)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_5e7c5")
 

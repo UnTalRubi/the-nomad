@@ -38,7 +38,7 @@ position = Vector2(208, 384)
 position = Vector2(272, 312)
 
 [node name="Plant8" parent="." unique_id=2123168545 instance=ExtResource("3_rgwtn")]
-position = Vector2(208, 224)
+position = Vector2(240, 216)
 
 [node name="Plant9" parent="." unique_id=515645571 instance=ExtResource("3_rgwtn")]
 position = Vector2(144, 96)
@@ -62,13 +62,13 @@ position = Vector2(536, 216)
 position = Vector2(376, 200)
 
 [node name="Plant16" parent="." unique_id=2018842624 instance=ExtResource("3_rgwtn")]
-position = Vector2(176, 224)
+position = Vector2(192, 232)
 
 [node name="Plant17" parent="." unique_id=1527648604 instance=ExtResource("3_rgwtn")]
-position = Vector2(240, 224)
+position = Vector2(184, 208)
 
 [node name="Plant18" parent="." unique_id=1203907044 instance=ExtResource("3_rgwtn")]
-position = Vector2(240, 224)
+position = Vector2(224, 232)
 
 [node name="LevelTransition" parent="." unique_id=67604865 instance=ExtResource("5_caqac")]
 position = Vector2(336, 0)

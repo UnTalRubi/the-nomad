@@ -3,13 +3,17 @@
 [ext_resource type="Script" uid="uid://do5dsngic6yk4" path="res://scripts/Items/item_pickup.gd" id="1_dslfn"]
 [ext_resource type="Texture2D" uid="uid://dipf6gl6ecwaw" path="res://assets/2D Sprites/Player/Shadow.png" id="2_8ebke"]
 [ext_resource type="AudioStream" uid="uid://dpbr2k6y7eqcx" path="res://assets/Audio/Items/item_pickup.wav" id="2_rwf1f"]
-[ext_resource type="Texture2D" uid="uid://c8vqsipsjxvr5" path="res://assets/2D Sprites/Items/items.png" id="3_b13a7"]
+[ext_resource type="Texture2D" uid="uid://c4sjxv5dy2gw6" path="res://assets/2D Sprites/Items/items_sheet.png" id="3_b13a7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dslfn"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_06a7c"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_yf8ox"]
 atlas = ExtResource("3_b13a7")
-region = Rect2(0, 0, 32, 32)
+region = Rect2(48, 528, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06a7c"]
+atlas = SubResource("AtlasTexture_yf8ox")
+region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="Animation" id="Animation_yf8ox"]
 length = 0.001
