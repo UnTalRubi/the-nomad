@@ -4,7 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://kieo3p0e6m6o" path="res://assets/Audio/Player/hp-up.wav" id="2_8ytlb"]
 [ext_resource type="Script" uid="uid://dxbwc44aiy0ti" path="res://scripts/Items/item_data.gd" id="2_k31sw"]
 [ext_resource type="Script" uid="uid://bp082dbtajhnx" path="res://scripts/Items/ItemEffects/item_effect_heal.gd" id="3_e4tt3"]
-[ext_resource type="Texture2D" uid="uid://c8vqsipsjxvr5" path="res://assets/2D Sprites/Items/items.png" id="5_ab3hf"]
+[ext_resource type="Texture2D" uid="uid://c4sjxv5dy2gw6" path="res://assets/2D Sprites/Items/items_sheet.png" id="5_8ytlb"]
 
 [sub_resource type="Resource" id="Resource_fjtkk"]
 script = ExtResource("3_e4tt3")
@@ -12,8 +12,8 @@ audio = ExtResource("2_8ytlb")
 metadata/_custom_type_script = "uid://bp082dbtajhnx"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ol2oe"]
-atlas = ExtResource("5_ab3hf")
-region = Rect2(192, 0, 32, 32)
+atlas = ExtResource("5_8ytlb")
+region = Rect2(528, 128, 16, 16)
 
 [resource]
 script = ExtResource("2_k31sw")

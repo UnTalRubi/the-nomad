@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://c6oecpciwvbii" path="res://scripts/Items/ItemEffects/item_effect.gd" id="1_friac"]
 [ext_resource type="Script" uid="uid://dxbwc44aiy0ti" path="res://scripts/Items/item_data.gd" id="1_yo0de"]
 [ext_resource type="Script" uid="uid://bp082dbtajhnx" path="res://scripts/Items/ItemEffects/item_effect_heal.gd" id="2_6grow"]
-[ext_resource type="Texture2D" uid="uid://c8vqsipsjxvr5" path="res://assets/2D Sprites/Items/items.png" id="2_ade8o"]
 [ext_resource type="AudioStream" uid="uid://kieo3p0e6m6o" path="res://assets/Audio/Player/hp-up.wav" id="3_y4abm"]
+[ext_resource type="Texture2D" uid="uid://c4sjxv5dy2gw6" path="res://assets/2D Sprites/Items/items_sheet.png" id="5_friac"]
 
 [sub_resource type="Resource" id="Resource_4mt5o"]
 script = ExtResource("2_6grow")
@@ -12,14 +12,14 @@ heal_amount = 2
 audio = ExtResource("3_y4abm")
 metadata/_custom_type_script = "uid://bp082dbtajhnx"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8tg3i"]
-atlas = ExtResource("2_ade8o")
-region = Rect2(32, 0, 32, 32)
+[sub_resource type="AtlasTexture" id="AtlasTexture_6grow"]
+atlas = ExtResource("5_friac")
+region = Rect2(224, 400, 16, 16)
 
 [resource]
 script = ExtResource("1_yo0de")
 name = "Potion"
 description = "Restores HP."
-texture = SubResource("AtlasTexture_8tg3i")
+texture = SubResource("AtlasTexture_6grow")
 effects = Array[ExtResource("1_friac")]([SubResource("Resource_4mt5o")])
 metadata/_custom_type_script = "uid://dxbwc44aiy0ti"

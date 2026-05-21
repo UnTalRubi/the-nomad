@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dsk5u3e804x7g"]
 
 [ext_resource type="Script" uid="uid://b6f2iaiemulhu" path="res://scripts/Player/player_spawn.gd" id="1_5klq2"]
-[ext_resource type="Texture2D" uid="uid://cs2illf1qrmbb" path="res://assets/2D Sprites/Player/PlayerSprite.png" id="1_k4uxp"]
+[ext_resource type="Texture2D" uid="uid://d1v766bvhji5c" path="res://assets/2D Sprites/Player/IDLE/idle_down.png" id="2_5klq2"]
 
 [node name="PlayerSpawn" type="Node2D" unique_id=853584643]
 script = ExtResource("1_5klq2")
@@ -9,6 +9,5 @@ script = ExtResource("1_5klq2")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=42433514]
 modulate = Color(0.3137255, 1, 0.31764707, 0.5882353)
 position = Vector2(0, -20)
-texture = ExtResource("1_k4uxp")
-hframes = 16
-vframes = 3
+texture = ExtResource("2_5klq2")
+hframes = 8

@@ -2,12 +2,17 @@
 
 [ext_resource type="Script" uid="uid://7lfrdtg7fqp5" path="res://scripts/Environment/treasure_chest.gd" id="1_ca6lw"]
 [ext_resource type="Texture2D" uid="uid://ccx1vel6txwyj" path="res://assets/2D Sprites/Props/treasure-chest.png" id="2_e6dr8"]
-[ext_resource type="Texture2D" uid="uid://c8vqsipsjxvr5" path="res://assets/2D Sprites/Items/items.png" id="3_lvkoh"]
+[ext_resource type="Texture2D" uid="uid://dipf6gl6ecwaw" path="res://assets/2D Sprites/Player/Shadow.png" id="2_tvg38"]
+[ext_resource type="Texture2D" uid="uid://c4sjxv5dy2gw6" path="res://assets/2D Sprites/Items/items_sheet.png" id="4_28vlh"]
 [ext_resource type="AudioStream" uid="uid://dves6knmapi6h" path="res://assets/Audio/Props/treasure-open.wav" id="4_wf52o"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_5fjyt"]
+atlas = ExtResource("4_28vlh")
+region = Rect2(192, 240, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_wf52o"]
-atlas = ExtResource("3_lvkoh")
-region = Rect2(0, 0, 32, 32)
+atlas = SubResource("AtlasTexture_5fjyt")
+region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="Animation" id="Animation_lvkoh"]
 length = 0.001
@@ -215,13 +220,18 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tvg38"]
-size = Vector2(32, 16)
+size = Vector2(23, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lvkoh"]
-size = Vector2(38, 28)
+size = Vector2(30, 23)
 
 [node name="TreasureChest" type="Node2D" unique_id=319332004]
 script = ExtResource("1_ca6lw")
+
+[node name="ShadowSprite2D2" type="Sprite2D" parent="." unique_id=791278116]
+self_modulate = Color(0, 0, 0, 0.4)
+position = Vector2(0, 2)
+texture = ExtResource("2_tvg38")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=684961965]
 position = Vector2(0, -11)
@@ -252,7 +262,7 @@ collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1409460903]
-position = Vector2(0, 2)
+position = Vector2(0.5, 2)
 shape = SubResource("RectangleShape2D_tvg38")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1830575021]
@@ -261,6 +271,6 @@ collision_mask = 4
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1561815803]
-position = Vector2(0, 2)
+position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_lvkoh")
 debug_color = Color(0, 0.63529414, 0, 0.41960785)
