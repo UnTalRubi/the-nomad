@@ -5,7 +5,7 @@ var _direction: Vector2
 var _animation_finished: bool = false
 
 @export var anim_name: String = "stun"
-@export var knockback_speed: float = 300.0
+@export var knockback_speed: float = 400.0
 @export var decelerate_speed: float = 10.0
 
 @export_category("AI")
