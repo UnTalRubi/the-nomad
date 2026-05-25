@@ -1,25 +1,28 @@
 [gd_scene format=3 uid="uid://bda537mdhxyaq"]
 
 [ext_resource type="Texture2D" uid="uid://dipf6gl6ecwaw" path="res://assets/2D Sprites/Player/Shadow.png" id="1_4h3hm"]
-[ext_resource type="Script" uid="uid://daekoua4t0qqc" path="res://scripts/Enemies/Slime/enemy.gd" id="1_rsclg"]
+[ext_resource type="Script" uid="uid://daekoua4t0qqc" path="res://scripts/Enemies/enemy.gd" id="1_rsclg"]
 [ext_resource type="Texture2D" uid="uid://km0s6kymwwya" path="res://assets/2D Sprites/Enemies/Slime/Slime.png" id="2_rsclg"]
 [ext_resource type="PackedScene" uid="uid://bukrkg2ewt0tr" path="res://scenes/General/hit_box.tscn" id="2_xwkod"]
-[ext_resource type="Script" uid="uid://db18h2jnt4s6n" path="res://scripts/Enemies/Slime/enemy_state_machine.gd" id="4_5e7c5"]
 [ext_resource type="AudioStream" uid="uid://dyvel2tvx2rq8" path="res://assets/Audio/Enemies/hit_01.wav" id="5_fjpuj"]
-[ext_resource type="Script" uid="uid://crefwokd3204a" path="res://scripts/Enemies/Slime/States/enemy_state_idle.gd" id="5_krqgo"]
+[ext_resource type="Script" uid="uid://crefwokd3204a" path="res://scripts/Enemies/States/enemy_state_idle.gd" id="5_krqgo"]
 [ext_resource type="AudioStream" uid="uid://oqmqg262usck" path="res://assets/Audio/Enemies/hit_00.wav" id="6_4qige"]
-[ext_resource type="Script" uid="uid://dwf2n46t2pill" path="res://scripts/Enemies/Slime/States/enemy_state_wander.gd" id="6_ipx1g"]
+[ext_resource type="Script" uid="uid://dwf2n46t2pill" path="res://scripts/Enemies/States/enemy_state_wander.gd" id="6_ipx1g"]
 [ext_resource type="PackedScene" uid="uid://bsjw5t21ogiaa" path="res://scenes/General/hurt_box.tscn" id="7_xo4y0"]
+[ext_resource type="Script" uid="uid://db18h2jnt4s6n" path="res://scripts/Enemies/States/enemy_state_machine.gd" id="8_jp1ln"]
 [ext_resource type="Texture2D" uid="uid://0ioapveeor6v" path="res://assets/2D Sprites/Enemies/DestroySmoke.png" id="9_4qige"]
-[ext_resource type="Script" uid="uid://ddtunp6sx25po" path="res://scripts/Enemies/Slime/States/enemy_state_stun.gd" id="11_won52"]
-[ext_resource type="Script" uid="uid://c3ebtl5hwuqat" path="res://scripts/Enemies/Slime/States/enemy_state_destroy.gd" id="12_54lvk"]
+[ext_resource type="Script" uid="uid://ddtunp6sx25po" path="res://scripts/Enemies/States/enemy_state_stun.gd" id="11_won52"]
+[ext_resource type="Script" uid="uid://c3ebtl5hwuqat" path="res://scripts/Enemies/States/enemy_state_destroy.gd" id="12_54lvk"]
 [ext_resource type="Script" uid="uid://c7d8gladqdwl6" path="res://scripts/Enemies/DropData/drop_data.gd" id="13_ttvro"]
 [ext_resource type="Resource" uid="uid://bjrch8pt5syta" path="res://scripts/Items/gem.tres" id="14_icorw"]
 [ext_resource type="Resource" uid="uid://cqensodfgyqxn" path="res://scripts/Items/apple.tres" id="15_mn4l8"]
 [ext_resource type="PackedScene" uid="uid://c62yfb2f4jwp8" path="res://scenes/General/persistence_handler.tscn" id="17_jp1ln"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_jp1ln"]
+radius = 7.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_b35jl"]
-radius = 8.0
+radius = 9.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5e7c5"]
 radius = 3.0
@@ -876,7 +879,7 @@ script = ExtResource("1_rsclg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1584063065]
 position = Vector2(0, -13)
-shape = SubResource("CircleShape2D_b35jl")
+shape = SubResource("CircleShape2D_jp1ln")
 debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="HitBox" parent="." unique_id=1560805701 instance=ExtResource("2_xwkod")]
@@ -908,7 +911,7 @@ libraries/ = SubResource("AnimationLibrary_fjpuj")
 autoplay = &"idle_down"
 
 [node name="EnemyStateMachine" type="Node" parent="." unique_id=107490856]
-script = ExtResource("4_5e7c5")
+script = ExtResource("8_jp1ln")
 
 [node name="Idle" type="Node" parent="EnemyStateMachine" unique_id=243823159 node_paths=PackedStringArray("next_state")]
 script = ExtResource("5_krqgo")
@@ -917,11 +920,7 @@ metadata/_custom_type_script = "uid://bf65gsty73r4"
 
 [node name="Wander" type="Node" parent="EnemyStateMachine" unique_id=2065911773 node_paths=PackedStringArray("next_state")]
 script = ExtResource("6_ipx1g")
-anim_name = null
-walk_speed = null
 state_animation_duration = 0.7
-state_cycles_min = null
-state_cycles_max = null
 next_state = NodePath("../Idle")
 metadata/_custom_type_script = "uid://bf65gsty73r4"
 

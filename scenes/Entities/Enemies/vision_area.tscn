@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://exni38ivv1n8"]
+
+[ext_resource type="Script" uid="uid://dhl3nhkvj313q" path="res://scripts/Enemies/vision_area.gd" id="1_loucx"]
+
+[node name="VisionArea" type="Area2D" unique_id=1632833286]
+script = ExtResource("1_loucx")
