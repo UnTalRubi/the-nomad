@@ -12,6 +12,7 @@ var invulnerable: bool = false
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var hit_box: HitBox = $HitBox
 @onready var state_machine: EnemyStateMachine = $EnemyStateMachine
+@onready var is_destroyed: PersistenceHandler = $isDestroyed
 
 signal DirectionChanged(new_direction: Vector2)
 signal EnemyDamaged(hurt_box: HurtBox)
@@ -24,6 +25,16 @@ func _ready() -> void:
 	player = PlayerManager.player
 	
 	hit_box.Damaged.connect(_TakeDamage)
+	
+	is_destroyed.DataLoaded.connect(SetEnemyState)
+	SetEnemyState()
+	
+	pass
+
+
+func SetEnemyState() -> void:
+	if is_destroyed.value:
+		queue_free()
 	
 	pass
 
@@ -84,5 +95,6 @@ func _TakeDamage(hurt_box: HurtBox) -> void:
 		EnemyDamaged.emit(hurt_box)
 	else:
 		EnemyDestroyed.emit(hurt_box)
+		is_destroyed.SetValue()
 	
 	pass

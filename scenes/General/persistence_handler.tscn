@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c62yfb2f4jwp8"]
+
+[ext_resource type="Script" uid="uid://w573xs3xlpy7" path="res://scripts/General/persistence_handler.gd" id="1_t48gf"]
+
+[node name="PersistenceHandler" type="Node" unique_id=484061066]
+script = ExtResource("1_t48gf")
