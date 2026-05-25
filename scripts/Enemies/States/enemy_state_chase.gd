@@ -1,8 +1,11 @@
 class_name EnemyStateChase extends EnemyState
 
+const PATHFINDER: PackedScene = preload("res://scenes/Entities/Enemies/pathfinder.tscn")
+
 var _timer: float = 0.0
 var _direction: Vector2
 var _can_see_player: bool = false
+var pathfinder: Pathfinder
 
 @export var anim_name: String = "chase"
 @export var chase_speed: float = 70.0
@@ -26,6 +29,9 @@ func Init() -> void:
 
 # What happens when the enemy enters a state
 func Enter() -> void:
+	pathfinder = PATHFINDER.instantiate() as Pathfinder
+	enemy.add_child(pathfinder)
+	
 	_timer = state_aggro_duration
 	
 	enemy.UpdateAnimation(anim_name)
@@ -38,6 +44,8 @@ func Enter() -> void:
 
 # What happens when the enemy exits a state
 func Exit() -> void:
+	pathfinder.queue_free()
+	
 	if attack_area:
 		attack_area.monitoring = false
 	
@@ -48,10 +56,12 @@ func Exit() -> void:
 
 # What happens during the _process in a state
 func Process(delta: float) -> EnemyState:
-	var new_dir: Vector2 = enemy.global_position.direction_to(PlayerManager.player.global_position)
-	_direction = lerp(_direction, new_dir, turn_rate)
+	if PlayerManager.player.hp <= 0:
+		return next_state
 	
+	_direction = lerp(_direction, pathfinder.move_dir, turn_rate)
 	enemy.velocity = _direction * chase_speed
+	
 	if enemy.SetDirection(_direction):
 		enemy.UpdateAnimation(anim_name)
 	

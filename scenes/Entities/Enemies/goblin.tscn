@@ -825,6 +825,7 @@ _data = {
 collision_layer = 256
 collision_mask = 16
 script = ExtResource("1_isxpw")
+hp = 5
 
 [node name="HurtBox" parent="." unique_id=952076526 instance=ExtResource("2_vy1iy")]
 
@@ -892,6 +893,7 @@ drops = Array[ExtResource("13_k7xsl")]([SubResource("Resource_mn4l8"), SubResour
 
 [node name="Chase" type="Node" parent="EnemyStateMachine" unique_id=1910591969 node_paths=PackedStringArray("vision_area", "attack_area", "next_state")]
 script = ExtResource("14_isxpw")
+chase_speed = 65.0
 vision_area = NodePath("../../VisionArea")
 attack_area = NodePath("../../Sprite2D/AttackHurtBox")
 next_state = NodePath("../Idle")
@@ -909,9 +911,10 @@ hframes = 6
 libraries/ = SubResource("AnimationLibrary_mn4l8")
 
 [node name="VisionArea" parent="." unique_id=1632833286 instance=ExtResource("17_vy1iy")]
+visible = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="VisionArea" unique_id=47107671]
 position = Vector2(0, -10)
-polygon = PackedVector2Array(-10, 0, 10, 0, 120, 65, 80, 130, 0, 164, -80, 130, -120, 65)
+polygon = PackedVector2Array(-10, -15, 9, -15, 120, 65, 80, 130, 0, 164, -80, 130, -120, 65)
 
 [node name="isDestroyed" parent="." unique_id=484061066 instance=ExtResource("17_j28xa")]

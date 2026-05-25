@@ -8,7 +8,6 @@ var attacking: bool = false
 @onready var walk: State = $"../Walk"
 @onready var idle: State = $"../Idle"
 @onready var animation_player: AnimationPlayer = $"../../AnimationPlayer"
-@onready var attack_anim: AnimationPlayer = $"../../PlayerSprite/AttackEffectSprite/AnimationPlayer"
 @onready var audio: AudioStreamPlayer2D = $"../../Audio/AudioStreamPlayer2D"
 @onready var hurt_box: HurtBox = %AttackHurtBox
 
@@ -22,7 +21,6 @@ func Init() -> void:
 # What happens when the player enters a state
 func Enter() -> void:
 	player.UpdateAnimation("attack")
-	attack_anim.play("attack_" + player.AnimDirection())
 	animation_player.animation_finished.connect(EndAttack)
 	
 	audio.stream = attack_sound

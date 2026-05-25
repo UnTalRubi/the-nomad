@@ -83,3 +83,6 @@ quantity = 1
 
 [node name="Goblin" parent="." unique_id=1630580903 instance=ExtResource("12_a4ilg")]
 position = Vector2(376, 336)
+
+[node name="Goblin2" parent="." unique_id=639009935 instance=ExtResource("12_a4ilg")]
+position = Vector2(168, 368)
