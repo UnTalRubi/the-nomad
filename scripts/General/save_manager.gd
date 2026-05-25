@@ -85,3 +85,16 @@ func UpdateItemData() -> void:
 	current_save.items = PlayerManager.INVENTORY_DATA.GetSaveData()
 	
 	pass
+
+
+func AddPersistentValue(value: String) -> void:
+	if CheckPersistentValue(value) == false:
+		current_save.persistence.append(value)
+	
+	pass
+
+
+func CheckPersistentValue(value: String) -> bool:
+	var persistence = current_save.persistence as Array
+	
+	return persistence.has(value)

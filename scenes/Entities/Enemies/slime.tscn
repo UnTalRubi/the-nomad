@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://c7d8gladqdwl6" path="res://scripts/Enemies/DropData/drop_data.gd" id="13_ttvro"]
 [ext_resource type="Resource" uid="uid://bjrch8pt5syta" path="res://scripts/Items/gem.tres" id="14_icorw"]
 [ext_resource type="Resource" uid="uid://cqensodfgyqxn" path="res://scripts/Items/apple.tres" id="15_mn4l8"]
+[ext_resource type="PackedScene" uid="uid://c62yfb2f4jwp8" path="res://scenes/General/persistence_handler.tscn" id="17_jp1ln"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b35jl"]
 radius = 8.0
@@ -867,7 +868,6 @@ _data = {
 }
 
 [node name="Slime" type="CharacterBody2D" unique_id=717299138]
-position = Vector2(0, 11)
 collision_layer = 256
 collision_mask = 16
 script = ExtResource("1_rsclg")
@@ -944,3 +944,5 @@ hframes = 6
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="DestroyEffect" unique_id=1159236521]
 libraries/ = SubResource("AnimationLibrary_mn4l8")
+
+[node name="isDestroyed" parent="." unique_id=484061066 instance=ExtResource("17_jp1ln")]

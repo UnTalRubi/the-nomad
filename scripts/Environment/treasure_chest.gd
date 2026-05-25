@@ -10,6 +10,7 @@ var is_open: bool = false
 @onready var label: Label = $ItemSprite2D/Label
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var interact_area: Area2D = $Area2D
+@onready var is_open_persistence: PersistenceHandler = $isOpen
 
 
 func _ready() -> void:
@@ -22,6 +23,19 @@ func _ready() -> void:
 	interact_area.area_entered.connect( _OnAreaEntered)
 	interact_area.area_exited.connect( _OnAreaExited)
 	
+	is_open_persistence.DataLoaded.connect(SetChestState)
+	SetChestState()
+	
+	pass
+
+
+func SetChestState() -> void:
+	is_open = is_open_persistence.value
+	if is_open:
+		animation_player.play("opened")
+	else:
+		animation_player.play("closed")
+	
 	pass
 
 
@@ -30,6 +44,7 @@ func PlayerInteract() -> void:
 		return
 	
 	is_open = true
+	is_open_persistence.SetValue()
 	
 	animation_player.play("open_chest")
 	
