@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="nomad"
-run/main_scene="uid://blu3fy2dpix0r"
+run/main_scene="uid://chkaxvyh4kh0s"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 config/main_scene="uid://b8xxudkbmf6ac"
