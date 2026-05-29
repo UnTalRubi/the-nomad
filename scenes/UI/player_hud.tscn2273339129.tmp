@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://8jy81gqqeav5"]
+
+[ext_resource type="Texture2D" uid="uid://bkket777s72jd" path="res://assets/UI/gui-health.png" id="1_q0ngs"]
+[ext_resource type="Script" uid="uid://bv11h27m2xnh6" path="res://scripts/UI/player_hud.gd" id="1_r6s25"]
+[ext_resource type="PackedScene" uid="uid://dc4ktw3f3v1o3" path="res://scenes/UI/player_heart.tscn" id="2_r6s25"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6s25"]
+atlas = ExtResource("1_q0ngs")
+region = Rect2(3, 3, 42, 7)
+
+[node name="PlayerHud" type="CanvasLayer" unique_id=1619075274]
+layer = 2
+script = ExtResource("1_r6s25")
+
+[node name="Control" type="Control" parent="." unique_id=252725069]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=1105873983]
+position = Vector2(24, 8)
+texture = SubResource("AtlasTexture_r6s25")
+
+[node name="HFlowContainer" type="HFlowContainer" parent="Control" unique_id=591172819]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 1.0
+offset_right = 56.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_constants/h_separation = -1
+theme_override_constants/v_separation = 0
+
+[node name="Heart" parent="Control/HFlowContainer" unique_id=471769670 instance=ExtResource("2_r6s25")]
+layout_mode = 2
+
+[node name="Heart2" parent="Control/HFlowContainer" unique_id=92177846 instance=ExtResource("2_r6s25")]
+layout_mode = 2
+start_frame = 8
+
+[node name="Heart3" parent="Control/HFlowContainer" unique_id=1780320039 instance=ExtResource("2_r6s25")]
+layout_mode = 2
+start_frame = 12
+
+[node name="Heart4" parent="Control/HFlowContainer" unique_id=1422467660 instance=ExtResource("2_r6s25")]
+layout_mode = 2
+start_frame = 16
+
+[node name="Heart5" parent="Control/HFlowContainer" unique_id=242157482 instance=ExtResource("2_r6s25")]
+layout_mode = 2
+start_frame = 16
+
+[node name="Heart6" parent="Control/HFlowContainer" unique_id=1559532321 instance=ExtResource("2_r6s25")]
+layout_mode = 2
+start_frame = 16
+
+[node name="Heart7" parent="Control/HFlowContainer" unique_id=179492335 instance=ExtResource("2_r6s25")]
+layout_mode = 2
+start_frame = 16
