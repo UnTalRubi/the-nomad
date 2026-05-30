@@ -14,8 +14,8 @@
 [ext_resource type="Script" uid="uid://ddtunp6sx25po" path="res://scripts/Enemies/States/enemy_state_stun.gd" id="11_won52"]
 [ext_resource type="Script" uid="uid://c3ebtl5hwuqat" path="res://scripts/Enemies/States/enemy_state_destroy.gd" id="12_54lvk"]
 [ext_resource type="Script" uid="uid://c7d8gladqdwl6" path="res://scripts/Enemies/DropData/drop_data.gd" id="13_ttvro"]
-[ext_resource type="Resource" uid="uid://bjrch8pt5syta" path="res://scripts/Items/gem.tres" id="14_icorw"]
-[ext_resource type="Resource" uid="uid://cqensodfgyqxn" path="res://scripts/Items/apple.tres" id="15_mn4l8"]
+[ext_resource type="Resource" uid="uid://bjrch8pt5syta" path="res://scenes/Entities/Items/gem.tres" id="14_icorw"]
+[ext_resource type="Resource" uid="uid://cqensodfgyqxn" path="res://scenes/Entities/Items/apple.tres" id="15_mn4l8"]
 [ext_resource type="PackedScene" uid="uid://c62yfb2f4jwp8" path="res://scenes/General/persistence_handler.tscn" id="17_jp1ln"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jp1ln"]

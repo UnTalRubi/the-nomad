@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://5t0pcfyj7ou6" path="res://scripts/Player/player.gd" id="1_dqkch"]
 [ext_resource type="Texture2D" uid="uid://d1v766bvhji5c" path="res://assets/2D Sprites/Player/IDLE/idle_down.png" id="2_bso75"]
 [ext_resource type="Texture2D" uid="uid://bgegb5xbgr3mk" path="res://assets/2D Sprites/Player/ATTACK 2/attack2_down.png" id="2_ekkwm"]
-[ext_resource type="Script" uid="uid://b464evn2dh22w" path="res://scripts/Player/States/state_idle.gd" id="2_g2els"]
+[ext_resource type="Script" uid="uid://b464evn2dh22w" path="res://scripts/Player/states/state_idle.gd" id="2_g2els"]
 [ext_resource type="Script" uid="uid://buixki6l83g5q" path="res://scripts/Player/player_state_machine.gd" id="3_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://dipf6gl6ecwaw" path="res://assets/2D Sprites/Player/Shadow.png" id="3_ur7pv"]
-[ext_resource type="Script" uid="uid://2kvusckodslg" path="res://scripts/Player/States/state_walk.gd" id="5_qlg0r"]
+[ext_resource type="Script" uid="uid://2kvusckodslg" path="res://scripts/Player/states/state_walk.gd" id="5_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://co1y5e5r2b0e5" path="res://assets/2D Sprites/Player/ATTACK 2/attack2_right.png" id="6_t33qq"]
-[ext_resource type="Script" uid="uid://cyolwyk37spxk" path="res://scripts/Player/States/state_attack.gd" id="6_tuyoq"]
+[ext_resource type="Script" uid="uid://cyolwyk37spxk" path="res://scripts/Player/states/state_attack.gd" id="6_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://bdh6uneumd8hn" path="res://assets/2D Sprites/Player/ATTACK 2/attack2_up.png" id="7_js5ej"]
 [ext_resource type="Texture2D" uid="uid://bh6yhlg51lurr" path="res://assets/2D Sprites/Player/IDLE/idle_right.png" id="7_t33qq"]
 [ext_resource type="Texture2D" uid="uid://bnewfpl1tjl8a" path="res://assets/2D Sprites/Player/IDLE/idle_up.png" id="8_js5ej"]
@@ -16,7 +16,7 @@
 [ext_resource type="Script" uid="uid://6yobk06nb7hf" path="res://scripts/Player/player_interactions.gd" id="10_d2wvv"]
 [ext_resource type="PackedScene" uid="uid://bsjw5t21ogiaa" path="res://scenes/General/hurt_box.tscn" id="10_y4r1p"]
 [ext_resource type="Texture2D" uid="uid://drlurb6e8im3p" path="res://assets/2D Sprites/Player/RUN/run_down.png" id="11_5sj0o"]
-[ext_resource type="Script" uid="uid://bqmtd6e3km1dw" path="res://scripts/Player/States/state_stun.gd" id="11_bso75"]
+[ext_resource type="Script" uid="uid://bqmtd6e3km1dw" path="res://scripts/Player/states/state_stun.gd" id="11_bso75"]
 [ext_resource type="Script" uid="uid://c5l5o7xan7tob" path="res://scripts/Player/player_camera.gd" id="12_3v2ag"]
 [ext_resource type="Texture2D" uid="uid://cr76eyukp6ftr" path="res://assets/2D Sprites/Player/RUN/run_right.png" id="12_off5i"]
 [ext_resource type="Texture2D" uid="uid://bj82jvyb842ua" path="res://assets/2D Sprites/Player/RUN/run_up.png" id="13_33fde"]
@@ -618,6 +618,7 @@ script = ExtResource("1_dqkch")
 position = Vector2(0, -3)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_off5i")
+debug_color = Color(0, 0.6, 0.69803923, 0.11764706)
 
 [node name="PlayerSprite" type="Sprite2D" parent="." unique_id=666692840]
 position = Vector2(0, -20)
@@ -640,7 +641,7 @@ monitoring = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerSprite/AttackHurtBox" unique_id=301259199]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_33fde")
-debug_color = Color(0.99607843, 0, 0, 0.41960785)
+debug_color = Color(0.99607843, 0, 0, 0.11764706)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=546750621]
 libraries/ = SubResource("AnimationLibrary_ur7pv")
@@ -677,7 +678,7 @@ monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Area2D" unique_id=2085586708]
 shape = SubResource("RectangleShape2D_bso75")
-debug_color = Color(0, 0.52156866, 0, 0.41960785)
+debug_color = Color(0, 0.52156866, 0, 0.11764706)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1109902664]
 limit_left = -500
@@ -695,7 +696,7 @@ collision_layer = 2
 position = Vector2(0, -13)
 scale = Vector2(0.5999988, 0.64000064)
 shape = SubResource("CapsuleShape2D_2qimy")
-debug_color = Color(0.70511127, 0.489568, 0, 0.41960785)
+debug_color = Color(0.7058824, 0.49019608, 0, 0.11764706)
 
 [node name="EffectAnimationPlayer" type="AnimationPlayer" parent="." unique_id=59923237]
 libraries/ = SubResource("AnimationLibrary_js5ej")
