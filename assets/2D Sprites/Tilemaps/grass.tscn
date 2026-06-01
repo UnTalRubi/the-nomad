@@ -463,6 +463,20 @@ texture_region_size = Vector2i(32, 32)
 14:7/0 = 0
 14:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(9, 11, 16, -16, -16, -16, -16, 16)
 15:7/0 = 0
+16:6/0 = 0
+17:6/0 = 0
+17:7/0 = 0
+17:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -16, 16, 16, 3, 16, 3, -16)
+16:7/0 = 0
+16:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 0, 16, 0, -16)
+16:4/0 = 0
+16:4/0/z_index = 1
+17:4/0 = 0
+17:4/0/z_index = 1
+17:5/0 = 0
+17:5/0/z_index = 1
+16:5/0 = 0
+16:5/0/z_index = 1
 
 [sub_resource type="TileSet" id="TileSet_fmd5f"]
 tile_size = Vector2i(32, 32)
