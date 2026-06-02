@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bftpsmu0lrhk7"]
+
+[ext_resource type="Script" uid="uid://b5f8keexlqfxh" path="res://scripts/Environment/pushable.gd" id="1_uanco"]
+[ext_resource type="Texture2D" uid="uid://g7kl824qd38" path="res://assets/2D Sprites/Props/dungeon-decorations.png" id="2_h8s6g"]
+[ext_resource type="AudioStream" uid="uid://wypjja2xi2ub" path="res://assets/Audio/Props/push_stone.wav" id="3_h8s6g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uanco"]
+size = Vector2(18, 14)
+
+[node name="Pushable" type="RigidBody2D" unique_id=1670006052]
+collision_layer = 16
+collision_mask = 273
+gravity_scale = 0.0
+lock_rotation = true
+script = ExtResource("1_uanco")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1686713898]
+position = Vector2(0, -12)
+texture = ExtResource("2_h8s6g")
+region_enabled = true
+region_rect = Rect2(87, 122, 18, 38)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2041933905]
+shape = SubResource("RectangleShape2D_uanco")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=687997193]
+stream = ExtResource("3_h8s6g")

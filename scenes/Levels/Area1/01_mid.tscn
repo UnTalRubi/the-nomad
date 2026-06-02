@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://0jso6kl1ccpq" path="res://scenes/Entities/Enemies/goblin.tscn" id="12_a4ilg"]
 [ext_resource type="PackedScene" uid="uid://byxbi4ykb1pjx" path="res://scenes/Environment/plant.tscn" id="13_6dhif"]
 
-[node name="01" type="Node2D" unique_id=476343541]
+[node name="01_mid" type="Node2D" unique_id=476343541]
 script = ExtResource("1_qjyje")
 
 [node name="Grass-01" parent="." unique_id=258407970 instance=ExtResource("2_tfhiv")]
@@ -23,23 +23,29 @@ tile_map_data = PackedByteArray("AAAAAAEAAAABAAcAAAACAAAAAAALAAYAAAAAAAIAAAABAAc
 [node name="PlayerSpawn" parent="." unique_id=853584643 instance=ExtResource("3_3e4d7")]
 position = Vector2(728, 240)
 
-[node name="LevelTransition" parent="." unique_id=67604865 instance=ExtResource("4_3xgef")]
+[node name="01_mid_1" parent="." unique_id=67604865 instance=ExtResource("4_3xgef")]
 position = Vector2(368, 480)
 level = "uid://6gnx5oskk1aw"
+target_transition_area = "01_down_1"
+center_position = true
 size = 3
 side = 1
 snap_to_grid = false
 
-[node name="LevelTransition2" parent="." unique_id=1851301388 instance=ExtResource("4_3xgef")]
+[node name="01_mid_2" parent="." unique_id=1851301388 instance=ExtResource("4_3xgef")]
 position = Vector2(768, 240)
 level = "uid://baiec3w0vtxa5"
+target_transition_area = "01_right_1"
+center_position = true
 size = 3
 side = 3
 snap_to_grid = false
 
-[node name="LevelTransition3" parent="." unique_id=977727838 instance=ExtResource("4_3xgef")]
+[node name="01_mid_3" parent="." unique_id=977727838 instance=ExtResource("4_3xgef")]
 position = Vector2(432, 0)
 level = "uid://dr4ftpry0k31b"
+target_transition_area = "01_top_1"
+center_position = true
 size = 3
 side = 0
 snap_to_grid = false

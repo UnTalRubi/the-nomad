@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://bj82jvyb842ua" path="res://assets/2D Sprites/Player/RUN/run_up.png" id="13_33fde"]
 [ext_resource type="PackedScene" uid="uid://bukrkg2ewt0tr" path="res://scenes/General/hit_box.tscn" id="13_xygul"]
 [ext_resource type="AudioStream" uid="uid://bytcm4esdla7x" path="res://assets/Audio/Player/hit_player.wav" id="14_2qimy"]
+[ext_resource type="Script" uid="uid://bte1r3cl7sesu" path="res://scripts/Player/push_area.gd" id="20_33fde"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_off5i"]
 radius = 4.0
@@ -537,6 +538,9 @@ _data = {
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bso75"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_off5i"]
+size = Vector2(10, 15)
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2qimy"]
 radius = 10.000021
 height = 40.0
@@ -679,6 +683,18 @@ monitoring = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Area2D" unique_id=2085586708]
 shape = SubResource("RectangleShape2D_bso75")
 debug_color = Color(0, 0.52156866, 0, 0.11764706)
+
+[node name="PushArea2D" type="Area2D" parent="Interactions" unique_id=1923981967]
+position = Vector2(0, 10)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("20_33fde")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/PushArea2D" unique_id=257324933]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_off5i")
+debug_color = Color(0, 0.48187667, 0.5480016, 0.11764706)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1109902664]
 limit_left = -500

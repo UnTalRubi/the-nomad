@@ -15,7 +15,7 @@
 [ext_resource type="Script" uid="uid://c3ebtl5hwuqat" path="res://scripts/Enemies/States/enemy_state_destroy.gd" id="12_54lvk"]
 [ext_resource type="Script" uid="uid://c7d8gladqdwl6" path="res://scripts/Enemies/DropData/drop_data.gd" id="13_ttvro"]
 [ext_resource type="Resource" uid="uid://bjrch8pt5syta" path="res://scenes/Entities/Items/gem.tres" id="14_icorw"]
-[ext_resource type="Resource" uid="uid://cqensodfgyqxn" path="res://scenes/Entities/Items/apple.tres" id="15_mn4l8"]
+[ext_resource type="Resource" uid="uid://dx3ws6da5r48g" path="res://scenes/Entities/Items/slime.tres" id="15_jp1ln"]
 [ext_resource type="PackedScene" uid="uid://c62yfb2f4jwp8" path="res://scenes/General/persistence_handler.tscn" id="17_jp1ln"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jp1ln"]
@@ -801,13 +801,12 @@ _data = {
 [sub_resource type="Resource" id="Resource_mn4l8"]
 script = ExtResource("13_ttvro")
 item = ExtResource("14_icorw")
-max_ammount = 4
 metadata/_custom_type_script = "uid://c7d8gladqdwl6"
 
-[sub_resource type="Resource" id="Resource_jp1ln"]
+[sub_resource type="Resource" id="Resource_x8qsk"]
 script = ExtResource("13_ttvro")
-item = ExtResource("15_mn4l8")
-probability = 33.0
+item = ExtResource("15_jp1ln")
+max_ammount = 3
 metadata/_custom_type_script = "uid://c7d8gladqdwl6"
 
 [sub_resource type="Animation" id="Animation_ttvro"]
@@ -930,7 +929,7 @@ next_state = NodePath("../Idle")
 
 [node name="Destroy" type="Node" parent="EnemyStateMachine" unique_id=994225647]
 script = ExtResource("12_54lvk")
-drops = Array[ExtResource("13_ttvro")]([SubResource("Resource_mn4l8"), SubResource("Resource_jp1ln")])
+drops = Array[ExtResource("13_ttvro")]([SubResource("Resource_mn4l8"), SubResource("Resource_x8qsk")])
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1346307731]
 max_polyphony = 4
