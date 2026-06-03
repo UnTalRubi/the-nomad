@@ -11,8 +11,9 @@ config_version=5
 [application]
 
 config/name="nomad"
-run/main_scene="uid://chkaxvyh4kh0s"
+run/main_scene="uid://bfm0iygxi0m1w"
 config/features=PackedStringArray("4.6", "GL Compatibility")
+boot_splash/bg_color=Color(0.07450981, 0.07450981, 0.07450981, 1)
 config/icon="res://icon.svg"
 config/main_scene="uid://b8xxudkbmf6ac"
 
@@ -162,4 +163,5 @@ interact={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true

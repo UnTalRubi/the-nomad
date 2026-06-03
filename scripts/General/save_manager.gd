@@ -35,9 +35,17 @@ func SaveGame() -> void:
 	pass
 
 
+func GetSaveFile() -> FileAccess:
+	return FileAccess.open(SAVE_PATH + "save.sav", FileAccess.READ)
+
+
 func LoadGame() -> void:
-	var file := FileAccess.open(SAVE_PATH + "save.sav", FileAccess.READ)
+	var file := GetSaveFile()
 	var json := JSON.new()
+	
+	if file == null:
+		return
+	
 	json.parse(file.get_line())
 	
 	var save_dict : Dictionary = json.get_data() as Dictionary

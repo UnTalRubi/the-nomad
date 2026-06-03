@@ -11,6 +11,6 @@ region = Rect2(160, 496, 16, 16)
 [resource]
 script = ExtResource("1_5ocj2")
 name = "Stone"
-description = "Not valuable at all. You might as well thow them.a"
+description = "Not valuable at all."
 texture = SubResource("AtlasTexture_nahtg")
 metadata/_custom_type_script = "uid://dxbwc44aiy0ti"
