@@ -24,11 +24,36 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.21337572, 0.21337572)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 
 [sub_resource type="Animation" id="Animation_mxu15"]
 resource_name = "default"
-length = 3.0
+length = 6.0
 loop_mode = 1
+step = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -36,10 +61,34 @@ tracks/0/path = NodePath(".:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.7, 1.5, 2.3, 3),
-"transitions": PackedFloat32Array(1, -2, 1, 1, 1),
+"times": PackedFloat32Array(0, 1.5, 3, 4.5, 6),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2),
 "update": 0,
 "values": [Color(0.99381024, 0.7369868, 0.2734386, 1), Color(1, 0.87058824, 0.67058825, 0.6666667), Color(1, 0.8980392, 0.7411765, 0.3137255), Color(0.9848284, 0.7709125, 0.38928506, 0.6666667), Color(0.99381024, 0.7369868, 0.2734386, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3, 6),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector2(0.21337572, 0.21337572), Vector2(0.168, 0.168), Vector2(0.21337572, 0.21337572)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5, 4.5, 6),
+"transitions": PackedFloat32Array(-2, 1, 1, -2),
+"update": 0,
+"values": [0.0, -0.02617994, 0.02617994, 0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_yeshq"]
@@ -108,7 +157,7 @@ color = Color(0, 0, 0, 0.5882353)
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Control" unique_id=2063535594]
 position = Vector2(283, 88)
-scale = Vector2(0.125, 0.125)
+scale = Vector2(0.21337572, 0.21337572)
 texture = ExtResource("1_7uqx4")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Control/Sprite2D" unique_id=1456600773]
