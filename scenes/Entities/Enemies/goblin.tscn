@@ -13,9 +13,9 @@
 [ext_resource type="Script" uid="uid://ddtunp6sx25po" path="res://scripts/Enemies/States/enemy_state_stun.gd" id="11_dremr"]
 [ext_resource type="Script" uid="uid://c3ebtl5hwuqat" path="res://scripts/Enemies/States/enemy_state_destroy.gd" id="12_jfo2s"]
 [ext_resource type="Script" uid="uid://c7d8gladqdwl6" path="res://scripts/Enemies/DropData/drop_data.gd" id="13_k7xsl"]
+[ext_resource type="Resource" uid="uid://cmouqh6tbi0ig" path="res://scenes/Entities/Items/potion.tres" id="14_c6plb"]
 [ext_resource type="Script" uid="uid://ccf0mjpkgw0jj" path="res://scripts/Enemies/States/enemy_state_chase.gd" id="14_isxpw"]
-[ext_resource type="Resource" uid="uid://bjrch8pt5syta" path="res://scripts/Items/gem.tres" id="14_rin8k"]
-[ext_resource type="Resource" uid="uid://cqensodfgyqxn" path="res://scripts/Items/apple.tres" id="15_knobt"]
+[ext_resource type="Resource" uid="uid://bjrch8pt5syta" path="res://scenes/Entities/Items/gem.tres" id="14_rin8k"]
 [ext_resource type="Texture2D" uid="uid://0ioapveeor6v" path="res://assets/2D Sprites/Enemies/DestroySmoke.png" id="16_j4ur4"]
 [ext_resource type="PackedScene" uid="uid://c62yfb2f4jwp8" path="res://scenes/General/persistence_handler.tscn" id="17_j28xa"]
 [ext_resource type="PackedScene" uid="uid://exni38ivv1n8" path="res://scenes/Entities/Enemies/vision_area.tscn" id="17_vy1iy"]
@@ -751,14 +751,14 @@ _data = {
 
 [sub_resource type="Resource" id="Resource_mn4l8"]
 script = ExtResource("13_k7xsl")
-item = ExtResource("14_rin8k")
-max_ammount = 4
+item = ExtResource("14_c6plb")
+max_ammount = 2
 metadata/_custom_type_script = "uid://c7d8gladqdwl6"
 
 [sub_resource type="Resource" id="Resource_jp1ln"]
 script = ExtResource("13_k7xsl")
-item = ExtResource("15_knobt")
-probability = 33.0
+item = ExtResource("14_rin8k")
+max_ammount = 5
 metadata/_custom_type_script = "uid://c7d8gladqdwl6"
 
 [sub_resource type="Animation" id="Animation_ttvro"]
