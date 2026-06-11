@@ -3,12 +3,12 @@
 [ext_resource type="Texture2D" uid="uid://di7ypkggtd2uk" path="res://assets/UI/Title Screen.png" id="1_7uqx4"]
 [ext_resource type="Script" uid="uid://jbwx4w26ri0y" path="res://scripts/General/title_scene.gd" id="1_yeshq"]
 [ext_resource type="PackedScene" uid="uid://uytk2qqliuy8" path="res://assets/2D Sprites/Tilemaps/dungeon.tscn" id="2_mxu15"]
-[ext_resource type="AudioStream" uid="uid://d1x1ml3ha4lsw" path="res://assets/Audio/UI/waves.mp3" id="2_ren8w"]
 [ext_resource type="AudioStream" uid="uid://clbv43quv0xc3" path="res://assets/Audio/UI/menu_focus.wav" id="3_vlqvq"]
 [ext_resource type="PackedScene" uid="uid://c2y2skmkfrcvy" path="res://scenes/Environment/torch.tscn" id="3_yeshq"]
 [ext_resource type="AudioStream" uid="uid://dn2yl5hfo3bmt" path="res://assets/Audio/UI/menu_select.wav" id="4_n08we"]
 [ext_resource type="PackedScene" uid="uid://d3q3nerohgvwl" path="res://scenes/Environment/candle.tscn" id="4_ubgh2"]
 [ext_resource type="PackedScene" uid="uid://dsk5u3e804x7g" path="res://scenes/Entities/Player/player_spawn.tscn" id="5_mxu15"]
+[ext_resource type="AudioStream" uid="uid://icf41wlh8s8w" path="res://assets/Audio/Music/Three Red Hearts Box Jump.ogg" id="10_vlqvq"]
 
 [sub_resource type="Animation" id="Animation_7uqx4"]
 length = 0.001
@@ -99,7 +99,7 @@ _data = {
 
 [node name="TitleScreen" type="Node2D" unique_id=1766306364]
 script = ExtResource("1_yeshq")
-music = ExtResource("2_ren8w")
+music = ExtResource("10_vlqvq")
 button_focus_sfx = ExtResource("3_vlqvq")
 button_press_sfx = ExtResource("4_n08we")
 
@@ -214,4 +214,6 @@ text = "Exit
 position = Vector2(136, 151)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2087103186]
+stream = ExtResource("10_vlqvq")
 max_polyphony = 4
+bus = &"Music"

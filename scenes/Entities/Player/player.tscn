@@ -670,6 +670,7 @@ script = ExtResource("11_bso75")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Audio" unique_id=422845188]
 max_polyphony = 4
+bus = &"SFX"
 
 [node name="Interactions" type="Node2D" parent="." unique_id=553689652]
 script = ExtResource("10_d2wvv")

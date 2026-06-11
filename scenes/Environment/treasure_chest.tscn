@@ -258,6 +258,7 @@ libraries/ = SubResource("AnimationLibrary_5fjyt")
 autoplay = &"closed"
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=260402070]
+bus = &"SFX"
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=469635990]
 collision_layer = 16
