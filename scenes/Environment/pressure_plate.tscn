@@ -24,3 +24,4 @@ monitorable = false
 shape = SubResource("RectangleShape2D_7413q")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=908197283]
+bus = &"SFX"

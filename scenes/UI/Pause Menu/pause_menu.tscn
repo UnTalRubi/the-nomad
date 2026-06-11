@@ -182,4 +182,5 @@ theme_override_font_sizes/font_size = 16
 text = "LOAD"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Control" unique_id=1848582194]
+volume_db = -10.0
 max_polyphony = 4

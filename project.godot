@@ -17,8 +17,13 @@ boot_splash/bg_color=Color(0.07450981, 0.07450981, 0.07450981, 1)
 config/icon="res://icon.svg"
 config/main_scene="uid://b8xxudkbmf6ac"
 
+[audio]
+
+buses/default_bus_layout="uid://ckpoktdr0f50e"
+
 [autoload]
 
+AudioManager="*uid://b5xk6whmtbqqp"
 LevelManager="*uid://daiajrefnx53k"
 PlayerHud="*uid://8jy81gqqeav5"
 PlayerManager="*uid://ckpjpso2622ek"

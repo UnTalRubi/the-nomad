@@ -933,6 +933,7 @@ drops = Array[ExtResource("13_ttvro")]([SubResource("Resource_mn4l8"), SubResour
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1346307731]
 max_polyphony = 4
+bus = &"SFX"
 
 [node name="DestroyEffect" type="Sprite2D" parent="." unique_id=1065922362]
 visible = false

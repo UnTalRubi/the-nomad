@@ -32,7 +32,7 @@ func _ready() -> void:
 
 
 func SetupTitleScreen() -> void:
-	
+	AudioManager.PlayMusic(music)
 	
 	button_new_game.pressed.connect(StartGame)
 	button_continue.pressed.connect(ContinueGame)

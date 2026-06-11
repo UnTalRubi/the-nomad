@@ -78,6 +78,7 @@ texture = SubResource("AtlasTexture_06a7c")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1826484995]
 stream = ExtResource("2_rwf1f")
+bus = &"SFX"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=452148634]
 libraries/ = SubResource("AnimationLibrary_hrxcq")
