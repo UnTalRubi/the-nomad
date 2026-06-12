@@ -6,6 +6,7 @@ const INVENTORY_DATA: InventoryData = preload("res://scripts/UI/Inventory/player
 var player: Player
 var player_spawned: bool = false
 
+signal CameraShook(shake_duration: float)
 signal InteractPressed
 
 
@@ -48,3 +49,11 @@ func SetAsParent(_p: Node2D) -> void:
 
 func UnparentPlayer(_p: Node2D) -> void:
 	_p.remove_child(player)
+	
+	pass
+
+
+func ShakeCamera(shake_duration: float = 1) -> void:
+	CameraShook.emit(shake_duration)
+	
+	pass

@@ -66,3 +66,7 @@ position = Vector2(136, 168)
 
 [node name="Slime4" parent="." unique_id=1802534572 instance=ExtResource("6_d7o0k")]
 position = Vector2(136, 384)
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=986405501]
+color = Color(0.7447529, 1.04809, 1.1208478, 1)
+blend_mode = 2

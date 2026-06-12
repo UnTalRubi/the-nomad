@@ -32,6 +32,8 @@ func Enter() -> void:
 	player.MakeInvulnerable(invulnerable_duration)
 	player.effect_animation_player.play("damaged")
 	
+	PlayerManager.ShakeCamera(min(hurt_box.damage, 1.5))
+	
 	pass
 
 

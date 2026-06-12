@@ -827,6 +827,7 @@ limit_bottom = 300
 limit_smoothed = true
 editor_draw_limits = true
 script = ExtResource("12_3v2ag")
+shake_decay = 2.0
 
 [node name="HitBox" parent="." unique_id=1560805701 instance=ExtResource("13_xygul")]
 collision_layer = 2

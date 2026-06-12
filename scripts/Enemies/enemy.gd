@@ -91,6 +91,9 @@ func _TakeDamage(hurt_box: HurtBox) -> void:
 		return
 	
 	hp -= hurt_box.damage
+	
+	PlayerManager.ShakeCamera(1)
+	
 	if hp > 0:
 		EnemyDamaged.emit(hurt_box)
 	else:

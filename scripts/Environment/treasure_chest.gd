@@ -51,7 +51,7 @@ func PlayerInteract() -> void:
 	if item_data and quantity > 0:
 		PlayerManager.INVENTORY_DATA.AddItem(item_data, quantity)
 	else:
-		push_error("No items in chest:", name)
+		pass
 	
 	pass
 
