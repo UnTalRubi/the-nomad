@@ -6,6 +6,7 @@ class_name ItemPickup extends CharacterBody2D
 @onready var area_2d: Area2D = $Area2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var is_taken: PersistenceHandler = $isTaken
 
 
 func _ready() -> void:
@@ -14,6 +15,16 @@ func _ready() -> void:
 		return
 	
 	area_2d.body_entered.connect(_OnBodyEntered)
+	
+	is_taken.DataLoaded.connect(SetItemState)
+	SetItemState()
+	
+	pass
+
+
+func SetItemState() -> void:
+	if is_taken.value:
+		queue_free()
 	
 	pass
 
@@ -38,8 +49,13 @@ func _OnBodyEntered(b) -> void:
 func ItemPickedUp() -> void:
 	area_2d.body_entered.disconnect(_OnBodyEntered)
 	audio_stream_player_2d.play()
+	
 	visible = false
+	
 	await audio_stream_player_2d.finished
+	
+	is_taken.SetValue()
+	
 	queue_free()
 	
 	pass

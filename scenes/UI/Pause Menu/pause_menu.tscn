@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dx0fo5dsxtqm3"]
 
 [ext_resource type="Script" uid="uid://div4q35mv1xnj" path="res://scripts/UI/pause_menu.gd" id="1_axar6"]
+[ext_resource type="FontFile" uid="uid://don64oehq5e6e" path="res://assets/UI/Oxanium-VariableFont_wght.ttf" id="2_dmtox"]
 [ext_resource type="Texture2D" uid="uid://c8vqsipsjxvr5" path="res://assets/2D Sprites/Items/items.png" id="2_hwy8x"]
 [ext_resource type="PackedScene" uid="uid://w8nwnhg38idd" path="res://scenes/UI/Pause Menu/inventory_slot.tscn" id="3_f3lce"]
 [ext_resource type="Script" uid="uid://dx8w1ffk7l7jr" path="res://scripts/UI/Inventory/inventory_ui.gd" id="3_fsje8"]
@@ -69,9 +70,10 @@ offset_bottom = 134.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_outline_color = Color(0.9254902, 0.9254902, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_dmtox")
+theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 autowrap_mode = 2
 
@@ -180,4 +182,5 @@ theme_override_font_sizes/font_size = 16
 text = "LOAD"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Control" unique_id=1848582194]
+volume_db = -10.0
 max_polyphony = 4

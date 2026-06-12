@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://c2y2skmkfrcvy"]
+
+[ext_resource type="Texture2D" uid="uid://g7kl824qd38" path="res://assets/2D Sprites/Props/dungeon-decorations.png" id="1_ds8ru"]
+[ext_resource type="Script" uid="uid://cj44nfj2a2bdt" path="res://scripts/Environment/light_flicker.gd" id="2_ds8ru"]
+
+[sub_resource type="Animation" id="Animation_mkvm8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [42]
+}
+
+[sub_resource type="Animation" id="Animation_sat2s"]
+resource_name = "torch"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [42, 45, 42]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lernx"]
+_data = {
+&"RESET": SubResource("Animation_mkvm8"),
+&"torch": SubResource("Animation_sat2s")
+}
+
+[sub_resource type="Gradient" id="Gradient_05jje"]
+offsets = PackedFloat32Array(0, 0.19354838, 0.42204303, 0.63978493, 0.8575269, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.95830244, 0.72417855, 0, 1, 1, 0.5733334, 0.19999999, 1, 0.69, 0.29555002, 0.207, 1, 0.33, 0.11467499, 0.0429, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ds8ru"]
+gradient = SubResource("Gradient_05jje")
+width = 264
+height = 264
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Torch" type="Node2D" unique_id=207484853]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=667115141]
+z_index = 1
+y_sort_enabled = true
+texture = ExtResource("1_ds8ru")
+hframes = 16
+vframes = 16
+frame = 42
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=498416081]
+libraries/ = SubResource("AnimationLibrary_lernx")
+autoplay = &"torch"
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1685122270]
+position = Vector2(0, -3)
+texture = SubResource("GradientTexture2D_ds8ru")
+script = ExtResource("2_ds8ru")

@@ -4,8 +4,8 @@ const DIR_4 = [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]
 var cardinal_direction: Vector2 = Vector2.DOWN
 var direction: Vector2 = Vector2.ZERO
 var invulnerable: bool = false
-var hp: int = 6
-var max_hp: int = 6
+var hp: int = 8
+var max_hp: int = 8
 
 @onready var player_sprite: Sprite2D = $PlayerSprite
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -85,13 +85,9 @@ func _TakeDamage(hurt_box: HurtBox) -> void:
 	if invulnerable == true:
 		return
 	
-	UpdateHP(-hurt_box.damage)
-	
 	if hp > 0:
+		UpdateHP(-hurt_box.damage)
 		PlayerDamaged.emit(hurt_box)
-	else:
-		PlayerDamaged.emit(hurt_box)
-		UpdateHP(99)
 	
 	pass
 
@@ -110,5 +106,20 @@ func MakeInvulnerable(_duration: float = 1.0) -> void:
 	await get_tree().create_timer(_duration).timeout
 	invulnerable = false
 	hit_box.monitoring = true
+	
+	pass
+
+
+func RevivePlayer() -> void:
+	UpdateHP(99)
+	
+	PlayerManager.player_spawned = false
+	
+	state_machine.ChangeState($StateMachine/Idle)
+	
+	PlayerManager.INVENTORY_DATA.WhipeInventory()
+	
+	PlayerManager.player.animation_player.play('RESET')
+	PlayerManager.player.animation_player.play('idle_down')
 	
 	pass

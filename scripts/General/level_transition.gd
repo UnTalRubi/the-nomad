@@ -4,7 +4,10 @@ class_name LevelTransition extends Area2D
 enum SIDE {TOP, BOTTOM, LEFT, RIGHT}
 
 @export_file("*.tscn") var level
+
 @export var target_transition_area: String = "LevelTransition"
+
+@export var center_position: bool = false
 
 @export_category("Collision Area Settings")
 @export_range(1, 12, 1, "or_greater") var size: int = 2:
@@ -63,12 +66,18 @@ func GetOffset() -> Vector2:
 	var player_pos = PlayerManager.player.global_position
 	
 	if side == SIDE.LEFT or side == SIDE.RIGHT:
-		offset.y = player_pos.y - global_position.y
+		if center_position == true:
+			offset.y = 0
+		else:
+			offset.y = player_pos.y - global_position.y
 		offset.x = 16
 		if side == SIDE.LEFT:
 			offset.x *= -1
 	else:
-		offset.x = player_pos.x - global_position.x
+		if center_position == true:
+			offset.x = 0
+		else:
+			offset.x = player_pos.x - global_position.x
 		offset.y = 16
 		if side == SIDE.TOP:
 			offset.y *= -1

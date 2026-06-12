@@ -3,6 +3,285 @@
 [ext_resource type="Texture2D" uid="uid://bkket777s72jd" path="res://assets/UI/gui-health.png" id="1_q0ngs"]
 [ext_resource type="Script" uid="uid://bv11h27m2xnh6" path="res://scripts/UI/player_hud.gd" id="1_r6s25"]
 [ext_resource type="PackedScene" uid="uid://dc4ktw3f3v1o3" path="res://scenes/UI/player_heart.tscn" id="2_r6s25"]
+[ext_resource type="FontFile" uid="uid://0au6wuykgyen" path="res://assets/UI/alagard.ttf" id="4_xffaj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6s25"]
+atlas = ExtResource("1_q0ngs")
+region = Rect2(0, 0, 46, 16)
+
+[sub_resource type="FontVariation" id="FontVariation_fdwu4"]
+base_font = ExtResource("4_xffaj")
+
+[sub_resource type="Animation" id="Animation_xffaj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeBack:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VBoxContainer:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:theme_override_font_sizes/font_size")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [50]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Label:theme_override_colors/font_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Label:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(87.5, 126.500046)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Label:theme_override_fonts/font:spacing_glyph")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_gie0l"]
+resource_name = "fade_to_black"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeBack:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(2),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VBoxContainer:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.5),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:theme_override_font_sizes/font_size")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(2),
+"update": 0,
+"values": [70]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Label:theme_override_colors/font_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(2),
+"update": 0,
+"values": [Color(1, 0, 0, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Label:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.5),
+"update": 0,
+"values": [Vector2(15.5, 68)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Label:theme_override_fonts/font:spacing_glyph")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [20]
+}
+
+[sub_resource type="Animation" id="Animation_fdwu4"]
+resource_name = "show_game_over"
+length = 5.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeBack:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.8, 3.5),
+"transitions": PackedFloat32Array(1, 2, 2),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VBoxContainer:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(4, 4.5),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:theme_override_font_sizes/font_size")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.8000001, 3.5),
+"transitions": PackedFloat32Array(2, 2),
+"update": 0,
+"values": [40, 70]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Label:theme_override_colors/font_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.8000001, 3.5),
+"transitions": PackedFloat32Array(2, 2),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Label:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(4, 4.5),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(15.5, 124.49993), Vector2(15.5, 68)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Label:theme_override_fonts/font:spacing_glyph")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(1.8000001, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 20]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gie0l"]
+_data = {
+&"RESET": SubResource("Animation_xffaj"),
+&"fade_to_black": SubResource("Animation_gie0l"),
+&"show_game_over": SubResource("Animation_fdwu4")
+}
 
 [node name="PlayerHud" type="CanvasLayer" unique_id=1619075274]
 layer = 2
@@ -17,78 +296,137 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=563977297]
-position = Vector2(24, 8)
-texture = ExtResource("1_q0ngs")
-region_enabled = true
-region_rect = Rect2(29, 0, 34, 8)
-
 [node name="HFlowContainer" type="HFlowContainer" parent="Control" unique_id=591172819]
 layout_mode = 0
-offset_left = 8.0
-offset_top = 16.0
-offset_right = 136.0
-offset_bottom = 36.0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 65.0
+offset_bottom = 26.0
 mouse_filter = 2
-theme_override_constants/h_separation = 4
-theme_override_constants/v_separation = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 0
 
 [node name="Heart" parent="Control/HFlowContainer" unique_id=471769670 instance=ExtResource("2_r6s25")]
+custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
+start_frame = 3
 
 [node name="Heart2" parent="Control/HFlowContainer" unique_id=92177846 instance=ExtResource("2_r6s25")]
+custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
+start_frame = 6
 
 [node name="Heart3" parent="Control/HFlowContainer" unique_id=1780320039 instance=ExtResource("2_r6s25")]
+custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
+start_frame = 9
 
 [node name="Heart4" parent="Control/HFlowContainer" unique_id=1422467660 instance=ExtResource("2_r6s25")]
+custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
+start_frame = 12
 
-[node name="Heart5" parent="Control/HFlowContainer" unique_id=1100077800 instance=ExtResource("2_r6s25")]
+[node name="Heart5" parent="Control/HFlowContainer" unique_id=242157482 instance=ExtResource("2_r6s25")]
+custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
+start_frame = 3
 
-[node name="Heart6" parent="Control/HFlowContainer" unique_id=193208458 instance=ExtResource("2_r6s25")]
+[node name="Heart6" parent="Control/HFlowContainer" unique_id=1559532321 instance=ExtResource("2_r6s25")]
+custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
+start_frame = 6
 
-[node name="Heart7" parent="Control/HFlowContainer" unique_id=1350296821 instance=ExtResource("2_r6s25")]
+[node name="Heart7" parent="Control/HFlowContainer" unique_id=179492335 instance=ExtResource("2_r6s25")]
+custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
+start_frame = 9
 
-[node name="Heart8" parent="Control/HFlowContainer" unique_id=1705824221 instance=ExtResource("2_r6s25")]
+[node name="Heart8" parent="Control/HFlowContainer" unique_id=1412198637 instance=ExtResource("2_r6s25")]
+custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
+start_frame = 12
 
-[node name="Heart9" parent="Control/HFlowContainer" unique_id=1247981840 instance=ExtResource("2_r6s25")]
-layout_mode = 2
+[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=1105873983]
+position = Vector2(20, 10)
+texture = SubResource("AtlasTexture_r6s25")
+centered = false
 
-[node name="Heart10" parent="Control/HFlowContainer" unique_id=844888130 instance=ExtResource("2_r6s25")]
-layout_mode = 2
+[node name="GameOver" type="Control" parent="Control" unique_id=309142289]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Heart11" parent="Control/HFlowContainer" unique_id=2137201367 instance=ExtResource("2_r6s25")]
-layout_mode = 2
+[node name="ColorRect" type="ColorRect" parent="Control/GameOver" unique_id=2005387292]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6627451)
 
-[node name="Heart12" parent="Control/HFlowContainer" unique_id=170252171 instance=ExtResource("2_r6s25")]
-layout_mode = 2
+[node name="Label" type="Label" parent="Control/GameOver" unique_id=780030125]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.5
+offset_top = -35.499954
+offset_right = 344.5
+offset_bottom = 39.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("FontVariation_fdwu4")
+theme_override_font_sizes/font_size = 50
+text = "YOU DIED"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Heart13" parent="Control/HFlowContainer" unique_id=1743542666 instance=ExtResource("2_r6s25")]
-layout_mode = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/GameOver" unique_id=658383940]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -83.0
+offset_top = 4.0
+offset_right = 83.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+alignment = 1
 
-[node name="Heart14" parent="Control/HFlowContainer" unique_id=345647763 instance=ExtResource("2_r6s25")]
+[node name="ButtonContinue" type="Button" parent="Control/GameOver/VBoxContainer" unique_id=1354110688]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+text = "Continue"
 
-[node name="Heart15" parent="Control/HFlowContainer" unique_id=1250946169 instance=ExtResource("2_r6s25")]
+[node name="ButtonMenu" type="Button" parent="Control/GameOver/VBoxContainer" unique_id=640699869]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+text = "Back to Menu"
 
-[node name="Heart16" parent="Control/HFlowContainer" unique_id=1316505529 instance=ExtResource("2_r6s25")]
-layout_mode = 2
+[node name="FadeBack" type="ColorRect" parent="Control/GameOver" unique_id=1687162688]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
 
-[node name="Heart17" parent="Control/HFlowContainer" unique_id=742086174 instance=ExtResource("2_r6s25")]
-layout_mode = 2
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/GameOver" unique_id=1433639214]
+libraries/ = SubResource("AnimationLibrary_gie0l")
 
-[node name="Heart18" parent="Control/HFlowContainer" unique_id=687712351 instance=ExtResource("2_r6s25")]
-layout_mode = 2
-
-[node name="Heart19" parent="Control/HFlowContainer" unique_id=1841973924 instance=ExtResource("2_r6s25")]
-layout_mode = 2
-
-[node name="Heart20" parent="Control/HFlowContainer" unique_id=722897828 instance=ExtResource("2_r6s25")]
-layout_mode = 2
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1310307968]
+bus = &"SFX"

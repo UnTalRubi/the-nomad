@@ -14,6 +14,4 @@ func FadeOut() -> bool:
 func FadeIn() -> bool:
 	animation_player.play("fade_in")
 	
-	await animation_player.animation_finished
-	
 	return true

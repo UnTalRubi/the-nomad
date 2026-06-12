@@ -33,6 +33,13 @@ func AddItem(item: ItemData, count: int = 1) -> bool:
 	return false
 
 
+func WhipeInventory() -> void:
+	var array_size = slots.size()
+	
+	slots.clear()
+	slots.resize(array_size)
+
+
 func ConnectSlots() -> void:
 	for s in slots:
 		if s:

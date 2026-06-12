@@ -1,6 +1,6 @@
 class_name StateStun extends State
 
-@export var knockback_speed: float = 200.0
+@export var knockback_speed: float = 400.0
 @export var decelerate_speed: float = 10.0
 @export var invulnerable_duration: float = 1.0
 
@@ -9,6 +9,7 @@ var direction: Vector2
 var next_state: State = null
 
 @onready var idle: State = $"../Idle"
+@onready var death: StateDeath = $"../Death"
 
 
 # What happens when this state is initialized
@@ -30,6 +31,8 @@ func Enter() -> void:
 	
 	player.MakeInvulnerable(invulnerable_duration)
 	player.effect_animation_player.play("damaged")
+	
+	PlayerManager.ShakeCamera(min(hurt_box.damage, 1.5))
 	
 	pass
 
@@ -63,7 +66,9 @@ func HandleInput(_event: InputEvent) -> State:
 
 func _PlayerDamaged(_hurt_box: HurtBox) -> void:
 	hurt_box = _hurt_box
-	state_machine.ChangeState(self)
+	
+	if state_machine.current_state != death:
+		state_machine.ChangeState(self)
 	
 	pass
 
@@ -71,4 +76,6 @@ func _PlayerDamaged(_hurt_box: HurtBox) -> void:
 func _AnimationFinished(_a: String) -> void:
 	next_state = idle
 	
+	if player.hp <= 0:
+		next_state = death
 	pass
