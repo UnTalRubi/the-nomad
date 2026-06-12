@@ -17,12 +17,23 @@
 [ext_resource type="Resource" uid="uid://bjrch8pt5syta" path="res://scenes/Entities/Items/gem.tres" id="14_icorw"]
 [ext_resource type="Resource" uid="uid://dx3ws6da5r48g" path="res://scenes/Entities/Items/slime.tres" id="15_jp1ln"]
 [ext_resource type="PackedScene" uid="uid://c62yfb2f4jwp8" path="res://scenes/General/persistence_handler.tscn" id="17_jp1ln"]
+[ext_resource type="Script" uid="uid://cj44nfj2a2bdt" path="res://scripts/Environment/light_flicker.gd" id="18_x8qsk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jp1ln"]
 radius = 7.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b35jl"]
 radius = 9.0
+
+[sub_resource type="Gradient" id="Gradient_05jje"]
+offsets = PackedFloat32Array(0, 0.19354838, 0.42204303, 0.63978493, 0.8575269, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.95686275, 0.7254902, 0, 1, 1, 0.57254905, 0.2, 1, 0.6901961, 0.29411766, 0.20784314, 1, 0.32941177, 0.11372549, 0.043137256, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5f64j"]
+gradient = SubResource("Gradient_05jje")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.44871795)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5e7c5"]
 radius = 3.0
@@ -89,6 +100,18 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite2D/PointLight2D:enabled")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_fjpuj"]
@@ -194,6 +217,18 @@ tracks/7/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Sprite2D/PointLight2D:enabled")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.25, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="Animation" id="Animation_mn4l8"]
 resource_name = "destroy_side"
@@ -298,6 +333,18 @@ tracks/7/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Sprite2D/PointLight2D:enabled")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.25, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="Animation" id="Animation_jp1ln"]
 resource_name = "destroy_up"
@@ -401,6 +448,18 @@ tracks/7/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Sprite2D/PointLight2D:enabled")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.25, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
 }
 
 [sub_resource type="Animation" id="Animation_5e7c5"]
@@ -899,6 +958,12 @@ position = Vector2(0, -20)
 texture = ExtResource("2_rsclg")
 hframes = 16
 vframes = 2
+
+[node name="PointLight2D" type="PointLight2D" parent="Sprite2D" unique_id=678627483]
+position = Vector2(0, 6)
+texture = SubResource("GradientTexture2D_5f64j")
+script = ExtResource("18_x8qsk")
+max_energy = 0.3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1473280526]
 position = Vector2(0, -11)

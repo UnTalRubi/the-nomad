@@ -137,3 +137,7 @@ position = Vector2(264, 152)
 
 [node name="Plant5" parent="." unique_id=443734385 instance=ExtResource("13_6dhif")]
 position = Vector2(264, 184)
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1510687484]
+color = Color(0.7447529, 1.04809, 1.1208478, 1)
+blend_mode = 2
